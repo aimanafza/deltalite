@@ -1,5 +1,8 @@
 import type { AuditStatus, Snapshot } from "./types";
 
+/** The saved audit the start page offers as an example (the Vinted US run). */
+export const EXAMPLE_AUDIT = (import.meta.env.VITE_EXAMPLE_AUDIT as string | undefined) || "7fae6b91";
+
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
 
 async function json<T>(res: Response): Promise<T> {
@@ -12,6 +15,9 @@ async function json<T>(res: Response): Promise<T> {
       /* not JSON */
     }
     throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+  }
+  if (!(res.headers.get("content-type") ?? "").includes("json")) {
+    throw new Error("The API address is not set for this site, so it answered with a web page instead of data");
   }
   return res.json() as Promise<T>;
 }
@@ -39,6 +45,7 @@ export async function getSnapshot(id: string): Promise<Snapshot> {
   } catch (apiErr) {
     const res = await fetch(`/snapshots/${id}.json`);
     if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) return res.json();
-    throw apiErr;
+    const msg = (apiErr as Error).message;
+    throw new Error(/no such audit|404/i.test(msg) ? "missing" : msg);
   }
 }

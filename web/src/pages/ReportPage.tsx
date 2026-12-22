@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { getSnapshot } from "../api";
+import { EXAMPLE_AUDIT, getSnapshot } from "../api";
 import type { Snapshot } from "../types";
 import { Back, Confidence, Ext, Marked, RiskTag, Severity, TabIcons } from "../components/ui";
 import ConflictsTab from "../components/ConflictsTab";
@@ -32,7 +32,17 @@ export default function ReportPage() {
   const setTab = (t: TabKey) => setParams({ tab: t });
   const showConflict = (cid: number) => setParams({ tab: "conflicts", conflict: String(cid) });
 
-  if (error) return <main className="wrap"><Back onClick={() => nav("/")}>New audit</Back><div className="error">Could not load this report: {error}</div></main>;
+  if (error) return (
+    <main className="wrap">
+      <Back onClick={() => nav("/")}>New audit</Back>
+      <h1 className="headline">{error === "missing" ? "There is no audit with this link." : "This report could not be loaded."}</h1>
+      <p className="sub">{error === "missing" ? `Audit links look like /audits/${EXAMPLE_AUDIT}. Check the link, or open the example report.` : error}</p>
+      <div className="actions">
+        <button type="button" className="btn" onClick={() => nav(`/audits/${EXAMPLE_AUDIT}`)}>See an example report</button>
+        <button type="button" className="btn secondary" onClick={() => nav("/")}>Run a new audit</button>
+      </div>
+    </main>
+  );
   if (!snap) return <main className="wrap loading">Loading report</main>;
 
   const c = snap.counts;

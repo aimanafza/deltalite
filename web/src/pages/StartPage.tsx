@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { getStatus, listAudits, startAudit } from "../api";
+import { EXAMPLE_AUDIT, getStatus, listAudits, startAudit } from "../api";
 import type { AuditStatus } from "../types";
-import { DeltaMark, LongArrow } from "../components/ui";
+import { DeltaMark, ChevronRight } from "../components/ui";
 
 const STEPS = [
   { key: "connect", name: "Connect" },
@@ -88,6 +88,10 @@ export default function StartPage() {
             <span className="q">“</span>Read your help center the way a customer&rsquo;s agent <span className="hl">will.”</span>
           </h1>
           <p className="hero-by">Connect, audit, evaluate, stress test, fix</p>
+          <div className="actions">
+            <Link className="btn" to={`/audits/${EXAMPLE_AUDIT}`}>See an example report</Link>
+            <span className="muted small">Vinted US help center, 50 public articles, already run</span>
+          </div>
         </div>
       </section>
 
@@ -105,7 +109,7 @@ export default function StartPage() {
         <div className="form-foot">
           <p className="note muted small">Public pages only. Claude extracts and writes, Drex makes the calls, code checks what can be checked exactly, and anything uncertain goes to a human.</p>
           <button className="cta" type="submit" disabled={busy || !!running}>
-            {running ? "Running" : "Run the audit"}<LongArrow />
+            {running ? "Running" : "Run the audit"}<ChevronRight />
           </button>
         </div>
       </form>

@@ -48,11 +48,12 @@ h1, h2, h3, p { margin: 0; }
 
 /* Serif call to action with a long drawn arrow ("Get Started ⟶") */
 .cta { display: inline-flex; align-items: center; gap: 18px; background: none; border: 0; padding: 6px 0; font-family: var(--serif); font-size: 34px; font-weight: 500; color: var(--ink); }
-.cta svg { width: 130px; height: 24px; transition: transform 0.2s; }
+.cta svg { width: 14px; height: 22px; transition: transform 0.2s; }
 .cta:hover svg { transform: translateX(6px); }
 .cta:disabled { opacity: 0.45; cursor: default; }
 .cta:disabled svg { transform: none; }
 
+.actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
 .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; background: none; border: 0; padding: 0; }
 .back:hover { color: var(--ink); }
 .back svg { width: 14px; height: 14px; }
@@ -242,7 +243,6 @@ mark.del, mark.add { background: linear-gradient(transparent 40%, var(--gold-sof
   .headline { font-size: 34px; }
   .display { font-size: 40px; }
   .cta { font-size: 28px; }
-  .cta svg { width: 90px; }
   .arch { padding-top: 48px; }
   .arch .glyph { width: 110px; height: 110px; }
   .rrow { grid-template-columns: 1fr; gap: 2px; }

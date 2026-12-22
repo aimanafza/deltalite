@@ -65,10 +65,10 @@ export function valueText(v: string, unit: string) {
   return `${v} ${unit}`;
 }
 
-/** Long hand-drawn arrow for the serif call to action. */
-export const LongArrow = () => (
-  <svg viewBox="0 0 130 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-    <path d="M0 12h126M112 2c3 6 8 9 14 10-6 1-11 4-14 10" strokeLinecap="round" strokeLinejoin="round" />
+/** Thin chevron for the serif call to action. */
+export const ChevronRight = () => (
+  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    <path d="M4 3l9 9-9 9" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
