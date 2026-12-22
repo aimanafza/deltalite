@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/dist",
+  "rewrites": [{ "source": "/((?!snapshots/|assets/).*)", "destination": "/index.html" }]
+}
