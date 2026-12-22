@@ -10,6 +10,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(ROOT, ".env"))
 
 
+def _env(*names: str, default: str = "") -> str:
+    """First set variable among names: the neutral name first, the older provider-specific names after."""
+    return next((os.environ[n] for n in names if os.environ.get(n)), default)
+
+
+# The language-model SDK reads its key from the environment itself, so copy the neutral name across.
+if os.environ.get("LLM_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY"):
+    os.environ["ANTHROPIC_API_KEY"] = os.environ["LLM_API_KEY"]
+
+
 def _path(name: str, default: str) -> str:
     """Relative paths are taken from the project folder, not from wherever the server was started."""
     v = os.getenv(name, default)
@@ -26,13 +36,13 @@ def _i(name: str, default: int) -> int:
 
 @dataclass
 class Config:
-    anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", ""))
-    haiku_model: str = field(default_factory=lambda: os.getenv("HAIKU_MODEL", "claude-haiku-5-5"))
-    sonnet_model: str = field(default_factory=lambda: os.getenv("SONNET_MODEL", "claude-sonnet-5-5"))
+    anthropic_api_key: str = field(default_factory=lambda: _env("LLM_API_KEY", "ANTHROPIC_API_KEY"))
+    haiku_model: str = field(default_factory=lambda: _env("EXTRACT_MODEL", "HAIKU_MODEL", default="claude-haiku-5-5"))
+    sonnet_model: str = field(default_factory=lambda: _env("WRITER_MODEL", "SONNET_MODEL", default="claude-sonnet-5-5"))
 
-    drex_api_key: str = field(default_factory=lambda: os.getenv("DREX_API_KEY") or os.getenv("NACE_API_KEY", ""))
-    drex_model: str = field(default_factory=lambda: os.getenv("DREX_MODEL", "drex-max-v2"))
-    drex_base_url: str = field(default_factory=lambda: os.getenv("DREX_BASE_URL", "https://console.nace.ai"))
+    drex_api_key: str = field(default_factory=lambda: _env("JUDGE_API_KEY", "DREX_API_KEY", "NACE_API_KEY"))
+    drex_model: str = field(default_factory=lambda: _env("JUDGE_MODEL", "DREX_MODEL", default="drex-max-v2"))
+    drex_base_url: str = field(default_factory=lambda: _env("JUDGE_BASE_URL", "DREX_BASE_URL", default="https://console.nace.ai"))
 
     max_articles: int = field(default_factory=lambda: _i("MAX_ARTICLES", 50))
     bot_questions: int = field(default_factory=lambda: _i("BOT_QUESTIONS", 20))

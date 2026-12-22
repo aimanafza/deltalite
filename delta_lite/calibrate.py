@@ -7,7 +7,7 @@ import json
 from .config import Config
 from .conflicts import judge_conflict
 from .db import DB
-from .drex import DrexClient
+from .scorer import DrexClient
 from .triage import triage
 
 

@@ -19,7 +19,7 @@ from .config import FOCUS_WORDS, Config
 from .crawl import Fetcher, discover_and_fetch
 from .db import (DB, Article, Audit, BotAnswer, BrokenLink, Conflict, Fact, FixProposal, ShopperRun, StaleFlag,
                  now)
-from .drex import DrexError
+from .scorer import DrexError
 from .evaluate import answer_state, ask_bot, judge_answer, write_questions
 from .extract import extract_facts
 from .links import check_links

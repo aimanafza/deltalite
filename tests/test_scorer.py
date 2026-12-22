@@ -5,7 +5,7 @@ import pytest
 
 from delta_lite.conflicts import judge_conflict
 from delta_lite.db import ApiCall
-from delta_lite.drex import DrexClient, DrexError
+from delta_lite.scorer import DrexClient, DrexError
 from delta_lite.questions import CONFLICT_QUESTIONS, expected_rating, option_probabilities
 
 RESPONSE = {

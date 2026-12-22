@@ -1,4 +1,4 @@
-"""Client for Nace Drex hosted POST /v1/systemone (ported from PACK Scout's pack_scout/drex.py).
+"""Client for the hosted scoring model: POST /v1/systemone, typed questions, retries, cost log.
 
 Schema per https://console.nace.ai/docs/drex/api-reference/systemone (read 2026-12-22):
   request:  {"model", "state", "questions": {id: {"type", "instructions", "criteria"}}}

@@ -1,5 +1,5 @@
 {
-  "note": "10 SYNTHETIC conflict pairs for tuning Drex question wording. They are not quotes from any real company. Fill in labels (is_conflict true/false, risk_type money/legal/minor, severity 1-5), or replace pairs with real ones you have checked by hand. Leave a label null to skip it.",
+  "note": "10 SYNTHETIC conflict pairs for tuning the scoring questions' wording. They are not quotes from any real company. Fill in labels (is_conflict true/false, risk_type money/legal/minor, severity 1-5), or replace pairs with real ones you have checked by hand. Leave a label null to skip it.",
   "examples": [
     {"id": "c01", "customer_question": "How long do I have to return an item?",
      "a": {"quote": "You can return most items within 14 days of delivery.", "url": "https://example.com/help/returns", "title": "Returns policy", "last_updated": "2026-06-01"},

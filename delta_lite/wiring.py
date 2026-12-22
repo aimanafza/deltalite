@@ -6,7 +6,7 @@ import os
 from .config import ROOT, Config
 from .crawl import Fetcher
 from .db import DB
-from .drex import DrexClient
+from .scorer import DrexClient
 from .llm import Claude
 from .pipeline import Deps
 
