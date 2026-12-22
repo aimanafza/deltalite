@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import secrets
+import os
 import threading
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -165,6 +166,8 @@ class ApiCall(SQLModel, table=True):
 
 class DB:
     def __init__(self, path: str = "delta_lite.db"):
+        if path != ":memory:" and os.path.dirname(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)  # e.g. /data on a fresh volume
         url = "sqlite://" if path == ":memory:" else f"sqlite:///{path}"
         kw: dict[str, Any] = {"connect_args": {"check_same_thread": False, "timeout": 30}}
         if path == ":memory:":

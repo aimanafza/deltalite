@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, HttpUrl
 from sqlmodel import select
 
 from delta_lite.access import AccessError, Gate, parse_codes
-from delta_lite.config import Config
+from delta_lite.config import ROOT, Config
 from delta_lite.db import DB, Audit
 from delta_lite.jobs import Worker
 from delta_lite.presets import PRESETS, preset, preset_for_url
@@ -110,10 +110,12 @@ def status(audit_id: str):
 
 
 def _snapshot(audit_id: str) -> dict:
-    path = os.path.join(cfg.snapshot_dir, f"{audit_id}.json")
-    if os.path.exists(path):  # finished audits load from the saved file: instant, no recomputation
-        with open(path) as fh:
-            return json.load(fh)
+    # Finished audits load from the saved file: the volume first, then the ones shipped in the repo.
+    for d in (cfg.snapshot_dir, os.path.join(ROOT, "snapshots")):
+        path = os.path.join(d, f"{audit_id}.json")
+        if os.path.exists(path):
+            with open(path) as fh:
+                return json.load(fh)
     a = db.get(Audit, audit_id)
     if not a:
         raise HTTPException(404, "No such audit")
