@@ -65,16 +65,37 @@ class NewAudit(BaseModel):
     code: str = Field(min_length=1, max_length=64)
 
 
+def _on_volume(path: str) -> bool:
+    """True when path sits on a mounted disk other than the container's own (which a redeploy replaces)."""
+    try:
+        d = os.path.dirname(os.path.abspath(path)) or "."
+        while not os.path.ismount(d):
+            d = os.path.dirname(d)
+        return d != "/"
+    except OSError:
+        return False
+
+
 @app.get("/health")
 def health():
-    return {"ok": True}
+    # Paths only, no secrets: lets us confirm the database survives redeploys.
+    return {"ok": True, "db_path": cfg.db_path, "db_on_volume": _on_volume(cfg.db_path),
+            "snapshot_dir": cfg.snapshot_dir, "snapshots_on_volume": _on_volume(cfg.snapshot_dir)}
+
+
+def _taken_urls() -> set[str]:
+    """Sites that already have a finished or running audit: they come off the menu."""
+    with db.session() as s:
+        rows = s.exec(select(Audit).where(Audit.status.in_(["queued", "running", "done"]))).all()
+    return {a.url for a in rows}
 
 
 @app.get("/api/access")
 def access():
     """What the start page needs: the sites on offer and how many paid runs are left. Never the codes."""
     return {"runs_left": gate.runs_left(), "runs_used": gate.used(), "max_runs": cfg.max_runs,
-            "sites": [{k: p[k] for k in ("id", "brand", "url", "blurb")} for p in PRESETS]}
+            "sites": [{k: p[k] for k in ("id", "brand", "url", "blurb")} for p in PRESETS
+                      if p["url"] not in _taken_urls()]}
 
 
 @app.post("/api/audits", status_code=202)
@@ -82,6 +103,8 @@ def create(body: NewAudit, request: Request):
     site = preset(body.site)
     if not site:
         raise HTTPException(400, "Pick one of the listed help centers.")
+    if site["url"] in _taken_urls():
+        raise HTTPException(409, "That help center already has a report. Pick another one.")
     a = Audit(url=site["url"], brand=site["brand"], limit=site.get("limit", 50))
     client = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
     try:

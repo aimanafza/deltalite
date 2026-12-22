@@ -156,6 +156,24 @@ export default function StartPage() {
         </div>
       </section>
 
+      <section className="recent">
+        <h2 className="display">Example reports</h2>
+        <p className="sub">Every finished audit lands here, open for anyone to read.</p>
+        {[...recent.filter((a) => a.id !== EXAMPLE_AUDIT && a.status !== "failed"),
+          { id: EXAMPLE_AUDIT, brand: "Vinted US", url: "Example report, 50 public articles", status: "done", created_at: "" }]
+          .map((a) => (
+            <div className="recent-row" key={a.id}>
+              <div>
+                <div className="b">{a.brand}</div>
+                <div className="muted small">{a.url.replace(/^https?:\/\//, "")}</div>
+              </div>
+              {a.status === "done"
+                ? <Link className="btn secondary small" to={`/audits/${a.id}`}>Read report</Link>
+                : <Link className="btn secondary small" to={`/?audit=${a.id}`}>{a.status === "queued" ? "Queued" : "Running"}: watch</Link>}
+            </div>
+          ))}
+      </section>
+
       {access && access.runs_left === 0 && !auditId && (
         <div className="closed">
           <h2 className="display">{access.runs_used > 0 ? "Runs used" : "Runs closed"}</h2>
@@ -239,32 +257,6 @@ export default function StartPage() {
         </>
       )}
 
-      {!running && (
-        <section className="recent">
-
-          <h2 className="display">Recent</h2>
-          {recent.slice(0, 8).map((a) => (
-            <div className="recent-row" key={a.id}>
-              <div>
-                <div className="b">{a.brand}</div>
-                <div className="muted small">{a.url.replace(/^https?:\/\//, "")}</div>
-              </div>
-              {a.status === "done"
-                ? <Link className="btn secondary small" to={`/audits/${a.id}`}>Open report</Link>
-                : <span className="muted small">{a.status}</span>}
-            </div>
-          ))}
-          {!recent.some((a) => a.id === EXAMPLE_AUDIT) && (
-            <div className="recent-row">
-              <div>
-                <div className="b">Vinted US</div>
-                <div className="muted small">Example report, 50 public articles</div>
-              </div>
-              <Link className="btn secondary small" to={`/audits/${EXAMPLE_AUDIT}`}>Open report</Link>
-            </div>
-          )}
-        </section>
-      )}
     </main>
   );
 }
