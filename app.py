@@ -40,7 +40,12 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Delta Lite", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in cfg.cors_origins.split(",")],
+def cors_origins(raw: str) -> list[str]:
+    """Browsers send "https://site.app" with no slash or path, so normalise what was typed in the settings."""
+    return [o.strip().strip("'\"").rstrip("/") for o in raw.split(",") if o.strip().strip("'\"")]
+
+
+app.add_middleware(CORSMiddleware, allow_origins=cors_origins(cfg.cors_origins),
                    allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
