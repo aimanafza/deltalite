@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/((?!api/|snapshots/|assets/).*)", "destination": "/index.html" }] }

@@ -1,0 +1,11 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+web/dist/
+web/public/snapshots/fixture.json
+*.tsbuildinfo

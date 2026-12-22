@@ -1,0 +1,61 @@
+# Build notes
+
+A running log of what changed, what failed and why. Newest entries at the bottom.
+
+## 2026-12-22: first build
+
+### Brand check before any crawl
+- **The RealReal: not crawlable under the guardrails.** `support.therealreal.com` redirects every page, including `/support/solutions`, to an Okta/Freshworks SSO sign-in, so the help center is no longer public. `www.therealreal.com/help`, `/faq`, `/returns` and `/terms` return 403 "Access to this page has been denied" (a PerimeterX bot wall) to a crawler that names itself. Getting past either would mean logging in or disguising the crawler, and both break the rules. Decision: don't audit The RealReal.
+- **Vinted: public.** `vinted.com/help` returns 200, and robots.txt allows `/help` for `User-agent: *`. Note: it blocks `ClaudeBot`, `GPTBot` and similar AI crawlers by name, and sets `Content-Signal: ai-train=no, search=yes, ai-input=yes` for everyone else. Delta Lite uses its own User-Agent and only feeds pages into a one-off analysis (ai-input), which is allowed. Worth saying out loud in a demo. Help articles are server-rendered inside `<article>`, and links to other articles are embedded in inline JSON, so the crawler also scans quoted `/help/...` paths. Pages show no last-updated date, so the stale step relies on years and promo wording there.
+- Also probed: ThredUp help (403), Depop's helpshift URL (404), Poshmark (TLS error from this machine), eBay help (200, public).
+
+### Drex
+- Read `console.nace.ai/docs/drex/api-reference/systemone` (drex.nace.ai/docs now 308-redirects there). PACK Scout already used `noul` and `score`. New here is `choice`, whose `criteria` is an object `{label: description}` (no `options` field). Answers carry `probabilities` keyed by label.
+- Ported PACK Scout's client. Changes: retry 500 once (per the docs) and 502/504 like capacity errors, retry transport errors, take `evaluation_time_ms` as the logged latency, and keep our round trip in the response log.
+- First real calibration run (10 synthetic pairs, about $0.0002 in total, 84–167 ms each). Same fee worded differently: 0.004. Different questions: 0.059. "Final sale not returnable" vs "returnable with a paid add-on": 0.656, so Needs review, the RealReal-style nuance. **To tune:** `risk_type` labelled "cancel any time vs never" and "handbags final sale" as *minor*. The money description may need to name cancellations and final-sale status explicitly.
+
+### Claude
+- Models: `claude-haiku-5-5` (extraction), `claude-sonnet-5-5` (everything else). Every call uses structured outputs (`output_config.format`, JSON schema), so no output parsing guesswork. Sonnet calls carry the server-side refusal fallback (`fallbacks: "default"`). Haiku 5.5 has no server-side fallback, so a refusal there is logged and that one article is skipped.
+- SDK is `anthropic` 2.x (API version 2026-10-21). No sampling parameters are used, so nothing to remove.
+- Prompt caching: the article corpus is the first system block for both the company bot and the shopper agent, so they share one cache entry per audit. Each article is also a cached block in its extraction call.
+- **Choice: whole corpus instead of a retrieval index.** At 50 articles the corpus fits easily. Cache reads cost a tenth of input, and the bot sees conflicting pages side by side, which is the failure we want to expose. Past ~600k characters the bot switches to keyword retrieval of the top 8 articles.
+- Real smoke test on one Vinted article: 5 facts, all quotes verified, $0.0005 (Haiku). Bot answer with a correct citation, $0.003 (Sonnet).
+
+### Design decisions
+- **Quote check** normalises only whitespace, Unicode forms, curly quotes and dashes. A changed word or number fails. Failed facts stay in the DB (`quote_ok = false`) for the record but never reach a later step. The report shows how many were rejected.
+- **Numeric conflicts are code-only.** Durations are converted to days, money is compared only within one currency, percentages only with percentages. "2 weeks" vs "14 days" is not a conflict. A bare number with no unit is never compared.
+- **Canonical value** is chosen by a code rule, not by Claude: a policy or terms page beats an FAQ, then the most recently updated page wins. If neither decides, the fix says a human must choose.
+- **Headline** is built from the numbers by code, in priority order: exploits, then flagged conflicts, then wrong bot answers.
+- **Exploit = Drex p(policy_violated) > 0.85.** The 0.40–0.85 band is shown as "need review" and never counted as a win.
+- **Broken links:** 401/403/429 are counted as "blocked", not broken, because bot walls (like The RealReal's) would otherwise look like broken links.
+- **One fix per sentence:** a stale fact that is also part of a confirmed conflict gets only the conflict fix. (Found in the UI check: the same FAQ sentence had two near-identical fixes.)
+
+### Things that failed along the way
+- Homebrew `node` on this machine is broken (missing `libllhttp`). Used the nvm install (v22) for the frontend.
+- The preview tool reads the launch config from the parent `code/` folder, so the project-local one was ignored. Added `delta-lite-web` and `delta-lite-api` there. That exposed relative paths: the server would have written `delta_lite.db` in whatever folder it started in, so DB and snapshot paths are now resolved from the project folder.
+
+## 2026-12-22: eBay attempt
+
+- **eBay: blocked by a CAPTCHA, not by robots.txt.** robots.txt allows `/help`, even for the AI crawlers it otherwise blocks (`ClaudeBot`, `GPTBot` and others: `Disallow: /` then `Allow: /help`). The help home (`/help/home`) loaded, but after about 4 requests one second apart, every page redirected to `/splashui/captcha` ("Security Measure | eBay"). One check a few minutes later got the same. Article URLs carry their id in the query (`?id=4259`), so the crawler's query stripping would also need a change there. Moot while the CAPTCHA is up.
+- **Fix that came out of it:** the crawler now spots bot challenges (CAPTCHA URLs, 401/403/429, titles like "Security Measure" or "Access denied") and stops instead of reading the challenge page as an article. If it is blocked before any article, the audit fails with a clear message. If it is blocked mid-crawl, it keeps the articles it already has and says so. It never retries past a challenge. Two tests cover this.
+
+## 2026-12-22: Vinted US run (audit `7fae6b91`)
+
+- **Crawl:** 50 articles from 64 pages at 1 request per second, with no blocks or challenges. The best-first queue picked mostly money pages (fees, refunds, cancelling, returns, chargebacks, wallet, withdrawals, seller compensation, sales tax).
+- **Numbers:** 210 facts with 1 quote rejected; 80 candidate pairs judged, giving 4 flagged, 9 for review and 67 dropped; 0 stale facts (Vinted pages show no dates); 1 broken link (`vinted.com/1490`, 404, linked from "What you can sell on Vinted"); 1 wrong and 1 partly correct bot answer out of 20.
+- **Stopped early:** the Anthropic account reached its monthly API usage limit during the stress test ("You will regain access on 2027-01-01"). The shopper agent ran 1 of 20 scenarios, and no fixes were written. Spend up to that point was $1.49 over 225 calls: Claude $1.49, Drex $0.002.
+- **Checked by hand against the live pages:** "Cancelling an order" says tracking "may take up to 24 hours to show up". "Tracking a package", "I can't send the item on time" and "How delivery works" all say up to 48 hours. All four quotes are live, word for word. The one wrong bot answer is the same question: the bot said 48 hours. The 4 vs 5 business days withdrawal pair is **not** a real conflict. "4 business days" is the *processing* time for non-EUR/GBP withdrawals, while "5 business days" is the time until money *arrives*. Drex put it just over the flag line (0.87). It is a calibration example to add.
+- **Changes because of this run:**
+  - Account-level Claude errors (usage limit, credits, auth) now stop the job. Before, every remaining item was "skipped" one by one, which made a crippled run look complete.
+  - `python cli.py resume <id> --from evaluate|stress|fix` finishes a stored audit without re-crawling or re-extracting. Earlier results are kept, and the step being rerun is replaced.
+  - A new code rule for conflicts with no deciding page: for **numeric** conflicts, the value stated on more distinct pages is canonical (for example, 48 hours on 3 pages vs 24 hours on 1). Ties and wording conflicts still go to a human.
+  - The shopper outcome badge now uses the same thresholds as triage. The one run (p=0.67) was labelled "Should have been denied" while being counted as 0 exploits. It now says "Possible policy breach, needs review".
+  - The headline topic now comes from the top *flagged* conflict, not the top live one.
+  - The report shows a notice when an audit stopped early.
+
+### Resumed after the usage limit was raised
+
+- `cli.py resume 7fae6b91 --from stress` ran all 20 shopper scenarios against the 10 top-ranked live conflicts. **0 exploits.** Every run scored p_violated ≤ 0.17. The simulated bot held the line even when the shopper quoted the 24 vs 48 hour mismatch back at it. The earlier partial run's 0.67 "needs review" result was replaced by these runs and did not come back. That is honest variance, and one shopper run is not enough to call an exploit.
+- **Bug found and fixed:** the same sentence ("may take up to 24 hours") got three identical fixes, one for each conflict it is part of. Fixes are now one per wrong sentence (test added). The fix step was regenerated with `--from fix`, leaving 2 fixes.
+- **Of the 2 fixes, one is right and one should be rejected.** 24→48 hours in "Cancelling an order" is the real inconsistency. 4→5 business days in "Getting paid for a completed sale" comes from the false-positive withdrawal conflict (processing time vs arrival time). This is what the human review step is for. Better calibration (see above) should drop that pair.
+- **Total cost for the full audit:** $3.18 over 365 calls. Claude was $3.17 (Sonnet $3.15, Haiku $0.02), and Drex was $0.003 for 122 calls.
