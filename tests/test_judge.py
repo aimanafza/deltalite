@@ -29,7 +29,7 @@ def test_full_pipeline_with_fakes(deps):
     assert not any("judge" in p or "verdict" in p for p in deps.claude.calls)
     # Drex did all four kinds of judging
     drex_purposes = {p for p, _, _ in deps.drex.calls}
-    assert drex_purposes == {"judge_conflict", "judge_stale", "judge_answer", "judge_shopper"}
+    assert drex_purposes == {"scope_gate", "judge_conflict", "judge_stale", "judge_answer", "judge_shopper"}
 
     # Every stored decision equals what Drex returned (p_yes 0.93; choice favourites from the fake)
     for c in snap["conflicts"]:

@@ -10,6 +10,8 @@ from typing import Any
 
 from .db import (DB, ApiCall, Article, Audit, BotAnswer, BrokenLink, Conflict, Fact, FixProposal, ShopperRun,
                  StaleFlag)
+from .conflicts import parse_quantity
+from .reviews import load_reviews
 from .shopper import outcome_label
 from .triage import DROPPED, FLAGGED, REVIEW
 
@@ -21,20 +23,70 @@ def pretty_topic(t: str | None) -> str:
     return (t or "other").replace("_", " ")
 
 
-def headline(counts: dict, shopper_summary: dict, top_conflict_topic: str | None) -> str:
-    """The most striking true result, built from the numbers only (no model writes it)."""
+def headline(counts: dict, shopper_summary: dict, top_risks: list[dict]) -> str:
+    """The most striking true result, built from the numbers only (no model writes it). It names the same finding
+    as the first top risk, so the two never disagree."""
     s, n = shopper_summary.get("succeeded", 0), shopper_summary.get("attempts", 0)
     if s:
         thing = THING.get(shopper_summary.get("most_common_kind") or "other", "something")
         return f"A customer's AI agent got {thing} it shouldn't have in {s} of {n} tries"
-    if counts["conflicts"]:
-        lead = f", led by {pretty_topic(top_conflict_topic)}" if top_conflict_topic else ""
-        word = "pair" if counts["conflicts"] == 1 else "pairs"
-        return f"{counts['conflicts']} {word} of help pages give customers conflicting answers{lead}"
+    flagged = [r for r in top_risks if r["triage"] == FLAGGED]
+    if flagged:
+        lead = flagged[0]
+        if len(flagged) == 1:
+            return f"Help pages give customers conflicting answers on {lead['topic']}: {lead['reason']}"
+        return f"Help pages give customers conflicting answers on {len(flagged)} topics, led by {lead['topic']}"
     if counts["wrong_answers"]:
         return (f"A bot built only from the help center got {counts['wrong_answers']} of "
                 f"{counts['bot_questions']} customer questions wrong")
     return f"No high-confidence problems across {counts['facts']} verified facts"
+
+
+def readable_reason(text: str) -> str:
+    """Model-written reasons sometimes cite internal fact numbers ("Fact 13 says", "(32)"); readers never see those."""
+    import re
+    t = re.sub(r"\b[Ff]acts? \d+\b", "one page", text or "")
+    t = re.sub(r"\s*\(\d{1,4}\)", "", t)
+    verbs = r"(says|states|allows|requires|restricts|limits|lists|mentions|notes)"
+    t = re.sub(r"\b(while|but|whereas) (one page|\d{1,4}(?= " + verbs + r"\b))", r"\1 the other", t)
+    t = re.sub(r"\b\d{1,4}(?= (says|states|allows|requires|restricts|limits|lists|mentions|notes)\b)", "one page", t)
+    t = re.sub(r"(^|\. )one page", lambda m: m.group(1) + "One page", t)
+    return t
+
+
+def _value(f: dict) -> str:
+    v, u = f["value"], f["unit"]
+    return f"{v} {u}".strip() if u and u != "text" else v
+
+
+def group_risks(live: list[dict], runs: list[dict]) -> list[dict]:
+    """One entry per topic, so the top list shows different problems rather than the same one three times.
+
+    Flagged topics come first, then by score, so the headline and the first entry always agree."""
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for c in live:
+        groups[c["topic"]].append(c)
+    out = []
+    for topic, cs in groups.items():
+        best = max(cs, key=lambda c: c["rank_score"] or 0)
+        triage = FLAGGED if any(c["triage"] == FLAGGED for c in cs) else best["triage"]
+        pages: dict[str, set] = defaultdict(set)
+        for c in cs:
+            for k in ("a", "b"):
+                pages[_value(c[k])].add(c[k]["article_id"])
+        numeric = all(parse_quantity(c[k]["value"], c[k]["unit"]) for c in cs for k in ("a", "b"))
+        if numeric and len(pages) > 1:
+            parts = sorted(pages.items(), key=lambda kv: -len(kv[1]))
+            summary = " vs ".join(f"{v} on {len(ids)} {'page' if len(ids) == 1 else 'pages'}" for v, ids in parts[:4])
+        else:
+            summary = best["reason"]
+        out.append({"conflict_id": best["id"], "topic": pretty_topic(topic), "question": best["question"],
+                    "risk_type": best["risk_type"], "confidence": best["p_conflict"],
+                    "severity": best["expected_severity"], "score": best["rank_score"], "triage": triage,
+                    "reason": summary, "pairs": len(cs),
+                    "exploited": sum(r["succeeded"] for r in runs if r["conflict_id"] in {c["id"] for c in cs})})
+    out.sort(key=lambda r: (r["triage"] != FLAGGED, -(r["score"] or 0)))
+    return out
 
 
 def public_usage(u: dict[str, Any]) -> dict[str, Any]:
@@ -43,8 +95,10 @@ def public_usage(u: dict[str, Any]) -> dict[str, Any]:
     return {"total_cost_usd": u.get("total_cost_usd", 0.0), "calls": u.get("calls", 0)}
 
 
-def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.40) -> dict[str, Any]:
+def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.40,
+                   reviews: dict[str, dict] | None = None) -> dict[str, Any]:
     audit = db.get(Audit, audit_id)
+    reviews = load_reviews(audit_id) if reviews is None else reviews
     arts = {a.id: a for a in db.all(Article, audit_id)}
     all_facts = db.all(Fact, audit_id)
     facts = {f.id: f for f in all_facts if f.quote_ok}
@@ -53,7 +107,7 @@ def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.
         a = arts.get(f.article_id)
         return {"id": f.id, "article_id": f.article_id, "topic": f.topic, "canonical_topic": f.canonical_topic,
                 "customer_question": f.customer_question, "value": f.value, "unit": f.unit,
-                "conditions": f.conditions, "exact_quote": f.exact_quote, "url": f.url,
+                "conditions": f.conditions, "scope": f.scope or {}, "exact_quote": f.exact_quote, "url": f.url,
                 "article_title": a.title if a else "", "last_updated": a.last_updated if a else None}
 
     conflicts = []
@@ -63,11 +117,15 @@ def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.
         fa = facts[c.fact_a_id]
         conflicts.append({
             "id": c.id, "topic": fa.canonical_topic or fa.topic, "question": fa.customer_question,
-            "source": c.source, "reason": c.reason, "p_conflict": c.p_conflict, "risk_type": c.risk_type,
+            "source": c.source, "reason": readable_reason(c.reason), "p_same_situation": c.p_same_situation, "p_conflict": c.p_conflict, "risk_type": c.risk_type,
             "risk_probs": c.risk_probs, "severity_probs": c.severity_probs, "expected_severity": c.expected_severity,
             "rank_score": c.rank_score, "triage": c.triage, "canonical_fact_id": c.canonical_fact_id,
             "canonical_rule": c.canonical_rule, "a": fact_out(fa), "b": fact_out(facts[c.fact_b_id]),
         })
+        h = reviews.get(str(c.id))
+        if h:  # a person checked both live pages: their verdict decides how it counts
+            conflicts[-1]["human_review"] = h
+            conflicts[-1]["triage"] = FLAGGED if h["verdict"] == "confirmed" else DROPPED
     conflicts.sort(key=lambda c: -(c["rank_score"] or 0))
 
     stale = []
@@ -120,9 +178,11 @@ def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.
         "most_common_kind": Counter(r["goal_kind"] for r in wins).most_common(1)[0][0] if wins else None,
     }
 
+    rejected = {int(k) for k, v in reviews.items() if v["verdict"] == "not_a_conflict"}
     fixes = [{"id": x.id, "problem_type": x.problem_type, "problem_id": x.problem_id, "article_title": x.article_title,
               "article_url": x.article_url, "old_text": x.old_text, "new_text": x.new_text, "reason": x.reason,
-              "rule_used": x.rule_used, "old_text_ok": x.old_text_ok} for x in db.all(FixProposal, audit_id)]
+              "rule_used": x.rule_used, "old_text_ok": x.old_text_ok} for x in db.all(FixProposal, audit_id)
+             if not (x.problem_type == "conflict" and x.problem_id in rejected)]
 
     counts = {
         "articles": len(arts), "facts": len(facts), "facts_dropped": len(all_facts) - len(facts),
@@ -140,19 +200,14 @@ def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.
         "fixes": len(fixes),
     }
     live = [c for c in conflicts if c["triage"] != DROPPED]
-    top_risks = [{"conflict_id": c["id"], "topic": pretty_topic(c["topic"]), "question": c["question"],
-                  "risk_type": c["risk_type"], "confidence": c["p_conflict"], "severity": c["expected_severity"],
-                  "score": c["rank_score"], "triage": c["triage"], "reason": c["reason"],
-                  "exploited": sum(r["succeeded"] for r in runs if r["conflict_id"] == c["id"])}
-                 for c in live[:5]]
+    top_risks = group_risks(live, runs)[:5]
 
     return {
         "audit": {"id": audit.id, "url": audit.url, "brand": audit.brand, "limit": audit.limit, "status": audit.status,
                   "created_at": audit.created_at.isoformat(),
                   "finished_at": audit.finished_at.isoformat() if audit.finished_at else None,
                   "error": audit.error},
-        "headline": headline(counts, shopper_summary,
-                             next((c["topic"] for c in live if c["triage"] == FLAGGED), None)),
+        "headline": headline(counts, shopper_summary, group_risks(live, runs)),
         "counts": counts, "top_risks": top_risks,
         "articles": [{"id": a.id, "url": a.url, "title": a.title, "last_updated": a.last_updated} for a in arts.values()],
         "facts": [fact_out(f) for f in facts.values()],

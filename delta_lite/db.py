@@ -60,6 +60,7 @@ class Fact(SQLModel, table=True):
     value: str = ""
     unit: str = ""
     conditions: str = ""
+    scope: dict = Field(default_factory=dict, sa_column=Column(JSON))  # carrier, region, party, product, plan
     exact_quote: str
     url: str
     quote_ok: bool = False  # False = the quote was not found verbatim; the fact is dropped from every later step
@@ -72,6 +73,7 @@ class Conflict(SQLModel, table=True):
     fact_b_id: int
     source: str  # "numeric" (code found different numbers) or "wording" (Claude normalised the wording)
     reason: str = ""
+    p_same_situation: Optional[float] = None  # the gate: do both rules cover the same case at all?
     p_conflict: Optional[float] = None
     risk_probs: dict = Field(default_factory=dict, sa_column=Column(JSON))
     severity_probs: dict = Field(default_factory=dict, sa_column=Column(JSON))
@@ -185,7 +187,22 @@ class DB:
             cur.close()
 
         SQLModel.metadata.create_all(self.engine)
+        self._add_missing_columns()
         self._progress_lock = threading.Lock()  # step workers update progress from several threads
+
+    def _add_missing_columns(self) -> None:
+        """create_all never changes an existing table, so columns added later are added here (SQLite)."""
+        from sqlalchemy import inspect, text
+        insp = inspect(self.engine)
+        with self.engine.begin() as conn:
+            for table in SQLModel.metadata.sorted_tables:
+                if not insp.has_table(table.name):
+                    continue
+                have = {c["name"] for c in insp.get_columns(table.name)}
+                for col in table.columns:
+                    if col.name not in have:
+                        kind = col.type.compile(dialect=self.engine.dialect)
+                        conn.execute(text(f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" {kind}'))
 
     def session(self) -> Session:
         return Session(self.engine, expire_on_commit=False)

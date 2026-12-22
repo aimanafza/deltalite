@@ -50,7 +50,7 @@ export default function ReportPage() {
     { num: c.facts, label: "Facts extracted", of: `${c.facts_dropped} ${c.facts_dropped === 1 ? "quote" : "quotes"} rejected` },
     { num: c.conflicts, hot: c.conflicts > 0, label: "Conflicts", of: `${c.conflicts_review} need review` },
     { num: c.stale, label: "Stale facts", of: `${c.stale_review} need review` },
-    { num: c.broken_links, label: "Broken links", of: c.blocked_links ? `${c.blocked_links} blocked a bot` : "4xx or 5xx" },
+    { num: c.broken_links, label: "Broken links", of: c.blocked_links ? `pages that return an error · ${c.blocked_links} more refused our checker (not broken)` : "pages that return an error" },
     { num: c.wrong_answers, label: "Wrong bot answers", of: `of ${c.bot_questions} questions` },
     { num: c.exploits, hot: c.exploits > 0, label: "Exploits found", of: `of ${c.attempts} attempts` },
   ];
@@ -89,7 +89,7 @@ export default function ReportPage() {
             <span className="rank">{i + 1}</span>
             <span>
               <span className="t">{r.topic}</span>
-              <span className="why">{r.reason}{r.exploited ? ` · exploited ${r.exploited}x by the shopper agent` : ""}</span>
+              <span className="why">{r.reason}{r.pairs && r.pairs > 1 ? ` · ${r.pairs} page pairs` : ""}{r.exploited ? ` · exploited ${r.exploited}x by the shopper agent` : ""}</span>
               <div className="qline">
                 <Severity value={r.severity} />
                 <span className="muted small">{r.question}</span>

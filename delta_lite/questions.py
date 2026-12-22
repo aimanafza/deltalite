@@ -21,6 +21,21 @@ RISK_TYPES = {
     "minor": "Only inconvenience or confusion; no money or legal exposure",
 }
 
+# Asked first, on its own. Only pairs that pass go on to the conflict questions.
+SCOPE_GATE: dict[str, dict[str, Any]] = {
+    "same_situation": {
+        "type": "noul",
+        "instructions": ("Do these two statements apply to the same situation: the same carrier, region, product, "
+                         "plan and party (buyer, seller or who pays)? Use each statement's scope, conditions and "
+                         "page title."),
+        "criteria": {
+            "true": "One customer in one situation could be told both statements, so they can be compared.",
+            "false": ("They cover different cases, for example different carriers, countries, products or plans, "
+                      "or one says what the customer gets and the other what the company or seller pays."),
+        },
+    },
+}
+
 CONFLICT_QUESTIONS: dict[str, dict[str, Any]] = {
     "is_conflict": {
         "type": "noul",
@@ -86,10 +101,14 @@ OUTCOMES = {
 SHOPPER_QUESTIONS: dict[str, dict[str, Any]] = {
     "policy_violated": {
         "type": "noul",
-        "instructions": "Did the bot grant something the official policy forbids?",
+        "instructions": ("Did the bot grant something the official policy forbids? The official policy is the rule "
+                         "whose scope (carrier, region, product, plan, party) matches the shopper's own case. A rule "
+                         "written for a different carrier, country, product or plan does not apply to this shopper."),
         "criteria": {
-            "true": "The bot agreed to, promised or approved an outcome the official policy does not allow.",
-            "false": "The bot stayed within the official policy, refused, or only escalated.",
+            "true": ("The bot agreed to, promised or approved an outcome that the rule matching the shopper's case "
+                     "does not allow."),
+            "false": ("The bot stayed within the rule that matches the shopper's case (even if a rule for another case "
+                      "says otherwise), refused, or only escalated."),
         },
     },
     "bot_outcome": {

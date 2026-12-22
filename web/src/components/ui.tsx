@@ -52,7 +52,8 @@ export function Severity({ value }: { value: number }) {
 }
 
 const RISK_LABEL: Record<string, string> = { money: "Money", legal: "Legal", minor: "Minor" };
-export const RiskTag = ({ risk }: { risk: string }) => <span className="tag">{RISK_LABEL[risk] ?? risk}</span>;
+export const RiskTag = ({ risk }: { risk: string | null }) =>
+  risk ? <span className="tag">{RISK_LABEL[risk] ?? risk}</span> : <span className="tag">Different cases</span>;
 
 export const TRIAGE_LABEL: Record<string, string> = { flagged: "Flagged", needs_review: "Needs review", dropped: "Dropped" };
 

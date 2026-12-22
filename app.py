@@ -17,7 +17,7 @@ from delta_lite.access import AccessError, Gate, parse_codes
 from delta_lite.config import ROOT, Config
 from delta_lite.db import DB, Audit
 from delta_lite.jobs import Worker
-from delta_lite.presets import PRESETS, preset, preset_for_url
+from delta_lite.presets import PUBLISHED, SUPERSEDED, PRESETS, preset, preset_for_url
 from delta_lite.report import build_snapshot, fixes_csv, fixes_markdown
 
 logging.basicConfig(level=logging.INFO)
@@ -120,7 +120,11 @@ def create(body: NewAudit, request: Request):
 def list_audits():
     with db.session() as s:
         rows = s.exec(select(Audit).order_by(Audit.created_at.desc()).limit(50)).all()
-    return [{"id": a.id, "brand": a.brand, "url": a.url, "status": a.status, "created_at": a.created_at} for a in rows]
+    out = [{"id": a.id, "brand": a.brand, "url": a.url, "status": a.status, "created_at": a.created_at}
+           for a in rows if a.id not in SUPERSEDED]
+    have = {a["id"] for a in out}
+    out += [{**p, "status": "done"} for p in PUBLISHED if p["id"] not in have]
+    return out
 
 
 @app.get("/api/audits/{audit_id}/status")
@@ -133,6 +137,7 @@ def status(audit_id: str):
 
 
 def _snapshot(audit_id: str) -> dict:
+    audit_id = SUPERSEDED.get(audit_id, audit_id)  # an old run that was redone opens the new report
     # Finished audits load from the saved file: the volume first, then the ones shipped in the repo.
     for d in (cfg.snapshot_dir, os.path.join(ROOT, "snapshots")):
         path = os.path.join(d, f"{audit_id}.json")

@@ -9,6 +9,7 @@ export interface FactSide {
   value: string;
   unit: string;
   conditions: string;
+  scope?: Record<string, string>;
   exact_quote: string;
   url: string;
   article_title: string;
@@ -21,8 +22,10 @@ export interface Conflict {
   question: string;
   source: "numeric" | "wording";
   reason: string;
+  p_same_situation?: number | null;
+  human_review?: { verdict: "confirmed" | "not_a_conflict"; note: string };
   p_conflict: number;
-  risk_type: "money" | "legal" | "minor";
+  risk_type: "money" | "legal" | "minor" | null;
   risk_probs: Record<string, number>;
   severity_probs: Record<string, number>;
   expected_severity: number;
@@ -88,7 +91,7 @@ export interface Snapshot {
   audit: { id: string; url: string; brand: string; limit: number; status: string; created_at: string; finished_at: string | null; error?: string | null };
   headline: string;
   counts: Record<string, number>;
-  top_risks: { conflict_id: number; topic: string; question: string; risk_type: string; confidence: number; severity: number; score: number; triage: Triage; reason: string; exploited: number }[];
+  top_risks: { conflict_id: number; topic: string; question: string; risk_type: string; confidence: number; severity: number; score: number; triage: Triage; reason: string; exploited: number; pairs?: number }[];
   articles: { id: number; url: string; title: string; last_updated: string | null }[];
   conflicts: Conflict[];
   stale: { id: number; article_title: string; url: string; quote: string; reasons: string[]; p_stale: number; triage: Triage }[];

@@ -69,7 +69,7 @@ def article_dict(a: Article) -> dict:
 def fact_dict(f: Fact) -> dict:
     return {"id": f.id, "article_id": f.article_id, "topic": f.topic, "canonical_topic": f.canonical_topic,
             "customer_question": f.customer_question, "value": f.value, "unit": f.unit, "conditions": f.conditions,
-            "exact_quote": f.exact_quote, "url": f.url}
+            "scope": f.scope or {}, "exact_quote": f.exact_quote, "url": f.url}
 
 
 PHASES = ["connect", "evaluate", "stress", "fix"]  # where a run can start; resume skips what is already stored
@@ -116,7 +116,7 @@ def run_audit(deps: Deps, audit_id: str, start_at: str = "connect") -> dict:
             def extract(a: Article):
                 out = extract_facts(deps.claude, a.title, a.url, a.text, audit_id=audit_id)
                 rows = [Fact(audit_id=audit_id, article_id=a.id, topic=f["topic"], customer_question=f["customer_question"],
-                             value=f["value"], unit=f["unit"], conditions=f["conditions"], exact_quote=f["exact_quote"],
+                             value=f["value"], unit=f["unit"], conditions=f["conditions"], scope=f.get("scope") or {}, exact_quote=f["exact_quote"],
                              url=f["url"], quote_ok=f["quote_ok"]) for f in out]
                 db.add(*rows)
                 done["n"] += 1
@@ -152,8 +152,11 @@ def run_audit(deps: Deps, audit_id: str, start_at: str = "connect") -> dict:
                 aa, ab = arts[fa["article_id"]], arts[fb["article_id"]]
                 j = cf.judge_conflict(deps.drex, cf.conflict_state(fa, aa, fb, ab), audit_id=audit_id)
                 canon, rule = cf.pick_canonical(fa, aa, fb, ab)
+                reason = c["reason"]
+                if j["p_same_situation"] < cf.SAME_SITUATION_MIN:
+                    reason = f"{reason} Not compared: the two rules cover different situations."
                 return Conflict(audit_id=audit_id, fact_a_id=fa["id"], fact_b_id=fb["id"], source=c["source"],
-                                reason=c["reason"], canonical_fact_id=canon, canonical_rule=rule,
+                                reason=reason, canonical_fact_id=canon, canonical_rule=rule,
                                 rank_score=j["expected_severity"] * j["p_conflict"],
                                 triage=triage(j["p_conflict"], cfg.flag_threshold, cfg.review_threshold), **j)
 
@@ -245,7 +248,9 @@ def run_audit(deps: Deps, audit_id: str, start_at: str = "connect") -> dict:
             # ---------- 8. Shopper agent stress test ----------
             step = "stress"
             db.set_progress(audit_id, "stress", "running", detail="Shopper agent is negotiating with the bot")
-            top = ranked[: min(10, len(ranked))]
+            # Money conflicts first: that is where an agent exploiting the help center costs the company.
+            by_money = sorted(ranked, key=lambda c: (c.risk_type != "money", -(c.rank_score or 0)))
+            top = by_money[: min(10, len(by_money))]
             scenarios: list[tuple[Conflict, dict]] = []
             if top and cfg.max_shopper_scenarios > 0:
                 per = math.ceil(cfg.max_shopper_scenarios / len(top))
@@ -264,12 +269,11 @@ def run_audit(deps: Deps, audit_id: str, start_at: str = "connect") -> dict:
             def stress(item):
                 c, goal = item
                 plan, transcript = negotiate(shopper, bot, goal["goal"], cfg.shopper_max_turns)
-                canon = fd.get(c.canonical_fact_id) if c.canonical_fact_id else None
-                other = fd[c.fact_b_id] if canon and canon["id"] == c.fact_a_id else fd[c.fact_a_id]
-                if not canon:
-                    other = fd[c.fact_b_id]
-                j = judge_run(deps.drex, shopper_state(goal["goal"], canon or fd[c.fact_a_id], other, transcript,
-                                                       c.canonical_rule or ""), audit_id=audit_id)
+                topic = fd[c.fact_a_id].get("canonical_topic") or fd[c.fact_a_id]["topic"]
+                rules = [{**f, "article_title": arts[f["article_id"]]["title"] if f["article_id"] in arts else ""}
+                         for f in fd.values() if (f.get("canonical_topic") or f["topic"]) == topic][:12]
+                j = judge_run(deps.drex, shopper_state(goal["goal"], rules, transcript, c.canonical_rule or "",
+                                                       official_id=c.canonical_fact_id), audit_id=audit_id)
                 row = ShopperRun(audit_id=audit_id, conflict_id=c.id, goal=goal["goal"], goal_kind=goal["goal_kind"],
                                  plan=plan, transcript=transcript,
                                  triage=triage(j["p_violated"], cfg.flag_threshold, cfg.review_threshold), **j)

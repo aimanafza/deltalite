@@ -23,3 +23,12 @@ def preset(site_id: str) -> dict | None:
 
 def preset_for_url(url: str) -> dict | None:
     return next((p for p in PRESETS if p["url"] == url), None)
+
+
+# Reports re-run locally after a fix and shipped in snapshots/. Each replaces the live run it lists:
+# the old link opens the new report, and the old one leaves the list.
+PUBLISHED: list[dict] = [
+    {"id": "f884a0c8", "brand": "Etsy", "url": "https://help.etsy.com/hc/en-us", "created_at": "2026-12-22T17:30:00+00:00"},
+]
+# The first Etsy run (7e08104b) judged USPS labels against the Canada Post rule and reported 3 false exploits.
+SUPERSEDED: dict[str, str] = {"7e08104b": "f884a0c8"}  # old audit id -> the report that replaces it

@@ -1,0 +1,28 @@
+{
+  "conflicts": {
+    "43": {
+      "verdict": "confirmed",
+      "note": "Checked the live pages on 2026-12-22: 'Cancelling an order' says tracking may take up to 24 hours to show up; 'Tracking a package', 'I can't send the item on time' and 'How delivery works' all say up to 48 hours."
+    },
+    "44": {
+      "verdict": "confirmed",
+      "note": "Checked the live pages on 2026-12-22: 'Cancelling an order' says tracking may take up to 24 hours to show up; 'Tracking a package', 'I can't send the item on time' and 'How delivery works' all say up to 48 hours."
+    },
+    "45": {
+      "verdict": "confirmed",
+      "note": "Checked the live pages on 2026-12-22: 'Cancelling an order' says tracking may take up to 24 hours to show up; 'Tracking a package', 'I can't send the item on time' and 'How delivery works' all say up to 48 hours."
+    },
+    "50": {
+      "verdict": "not_a_conflict",
+      "note": "Checked the live pages on 2026-12-22: '4 business days' is how long Vinted takes to process a non-EUR/GBP withdrawal, while '5 business days' is how long the money takes to arrive in the bank. Different stages, so not a contradiction."
+    },
+    "51": {
+      "verdict": "not_a_conflict",
+      "note": "Checked the live pages on 2026-12-22: '4 business days' is how long Vinted takes to process a non-EUR/GBP withdrawal, while '5 business days' is how long the money takes to arrive in the bank. Different stages, so not a contradiction."
+    },
+    "52": {
+      "verdict": "not_a_conflict",
+      "note": "Checked the live pages on 2026-12-22: '4 business days' is how long Vinted takes to process a non-EUR/GBP withdrawal, while '5 business days' is how long the money takes to arrive in the bank. Different stages, so not a contradiction."
+    }
+  }
+}

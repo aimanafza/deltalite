@@ -27,7 +27,7 @@ export default function ConflictsTab({ snap, openId, onOpen }: { snap: Snapshot;
             <div>
               <div className="topic">{pretty(c.topic)}</div>
               <div className="muted small" style={{ marginTop: 4 }}>{c.question}</div>
-              <div style={{ marginTop: 8 }}><Severity value={c.expected_severity} /></div>
+              {c.expected_severity > 0 && <div style={{ marginTop: 8 }}><Severity value={c.expected_severity} /></div>}
             </div>
             <div className="says">
               {[c.a, c.b].map((f) => (
@@ -72,8 +72,8 @@ function ConflictPanel({ c, onClose }: { c: Conflict; onClose: () => void }) {
         <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: 14, flexWrap: "wrap" }}>
           <Confidence p={c.p_conflict} label="conflict" />
           <RiskTag risk={c.risk_type} />
-          <span className="tag">{TRIAGE_LABEL[c.triage]}</span>
-          <Severity value={c.expected_severity} />
+          <span className="tag">{TRIAGE_LABEL[c.triage]}</span>{c.human_review && <span className="tag">Checked by hand</span>}
+          {c.expected_severity > 0 && <Severity value={c.expected_severity} />}
         </div>
         <div className="side">
           {sides.map(({ f, pieces }) => (
@@ -81,6 +81,8 @@ function ConflictPanel({ c, onClose }: { c: Conflict; onClose: () => void }) {
               <div className="meta">{f.article_title}{c.canonical_fact_id === f.id && <span className="canon"> | canonical</span>}</div>
               <p className="quote">“<Highlight pieces={pieces} />”</p>
               {f.conditions && <p className="small muted">Conditions: {f.conditions}</p>}
+              <p className="small muted">Applies to: {f.scope && Object.keys(f.scope).length
+                ? Object.entries(f.scope).map(([k, v]) => `${k} ${v}`).join(", ") : "everyone (no carrier, region or product named)"}</p>
               <p className="small muted">Last updated: {f.last_updated ?? "not shown"}</p>
               <div style={{ marginTop: 10 }}><Ext href={f.url}>Open live page</Ext></div>
             </div>
@@ -88,9 +90,11 @@ function ConflictPanel({ c, onClose }: { c: Conflict; onClose: () => void }) {
         </div>
         <dl className="kv">
           <dt>Found by</dt><dd>{c.source === "numeric" ? "Code: the numbers differ" : "The wording differs"} ({c.reason})</dd>
+          {c.human_review && <><dt>Checked by hand</dt><dd><b>{c.human_review.verdict === "confirmed" ? "Confirmed" : "Not a conflict"}.</b> {c.human_review.note}</dd></>}
+          {c.p_same_situation != null && <><dt>Same situation</dt><dd>{pct(c.p_same_situation)}{c.p_same_situation < 0.5 ? ": different cases, so not compared" : ""}</dd></>}
           <dt>Probability of a conflict</dt><dd>{pct(c.p_conflict)}</dd>
-          <dt>Risk</dt><dd className="probs">{Object.entries(c.risk_probs).sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k}>{k} {pct(v)}</span>)}</dd>
-          <dt>Severity</dt><dd className="probs">{sevs.map(([k, v]) => <span key={k}>{k}/5 {pct(v)}</span>)} <span>expected {c.expected_severity.toFixed(2)}</span></dd>
+          {Object.keys(c.risk_probs).length > 0 && <><dt>Risk</dt><dd className="probs">{Object.entries(c.risk_probs).sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k}>{k} {pct(v)}</span>)}</dd></>}
+          {sevs.length > 0 && <><dt>Severity</dt><dd className="probs">{sevs.map(([k, v]) => <span key={k}>{k}/5 {pct(v)}</span>)} <span>expected {c.expected_severity.toFixed(2)}</span></dd></>}
           <dt>Canonical value</dt><dd>{c.canonical_rule ?? "not decided"}</dd>
         </dl>
       </aside>

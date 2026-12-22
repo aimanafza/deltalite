@@ -65,3 +65,16 @@ A running log of what changed, what failed and why. Newest entries at the bottom
 - **Runs from the web app are invitation-only.** Each single-use code starts one audit, `MAX_RUNS` (2) caps the total, used codes are stored hashed, and a run that fails before any model call gives its code back. Without a database volume a redeploy forgets used codes, so the deploy mounts one.
 - **Only checked help centers can be run.** Tested with a full 50-article crawl, no model calls: Etsy, Wise, Squarespace, Gumroad and Vinted UK pass. Etsy and Squarespace mix UK and other-language copies of the same article into the crawl, which would show up as false conflicts (£ vs $), so both are kept to `/hc/en-us`. Dropped: Mercari, Back Market and Shopify (bot challenge), Kickstarter (0 articles parsed), Patagonia, Depop and Grailed (robots.txt disallows).
 - **Provider names are kept out of the product.** The site labels findings by what was found and how likely it is. The public report carries only total cost and call count; the per-model breakdown stays local (`cli.py usage`). Environment variables have neutral names (`LLM_API_KEY`, `JUDGE_API_KEY`); the older names still work.
+
+## 2026-12-22: the Etsy run and scope
+
+- **The first Etsy run (`7e08104b`) reported 3 exploits, and all 3 were false.** Each was a USPS label refund (30-day window, correct) judged against the Canada Post page's 15-day rule. The shopper agent's own plan said there was no real conflict. Most top risks had the same cause: label refund windows for USPS, FedEx and Canada Post, claim deadlines for Evri and other carriers, and Purchase Protection (what the buyer gets vs what Etsy pays).
+- **Fix: scope is now checked before anything is called a conflict.**
+  - Extraction records each rule's scope (carrier, region, party, product, plan). A sentence listing per-carrier windows becomes one fact per carrier.
+  - Code skips any pair whose scopes clash (USPS vs Canada Post) before any model call.
+  - A scoring question asks first whether both statements apply to the same situation. Only pairs that pass get the conflict questions. In the rerun, it stopped 17 of 46 candidate pairs.
+  - The shopper judge sees every rule on the topic with its scope, and judges the bot against the rule that matches the shopper's own case.
+  - The page-majority rule counts only rules for the same case. Before, UPS and Canada Post labels at 15 days "outvoted" FedEx's 10 days.
+- **Rerun (`f884a0c8`, $5.07, 341 calls):** 0 exploits in 20 tries. 1 flagged conflict, verified on the live pages: FedEx labels are refundable "within 10 days" on the FedEx page, but "less than 15 days old" on the refund page. A second flagged pair (cancelling while processing) was checked by hand and is not a conflict: one page is about the seller, the other about the buyer.
+- **Human review is now part of the report.** `reviews/<audit>.json` stores a person's verdict and note. The report shows it as "Checked by hand" and counts the finding accordingly; the model's scores stay visible. Vinted's 4 vs 5 business days pair (processing time vs arrival time) is recorded as not a conflict.
+- Top risks are grouped by topic ("48 hours on 3 pages vs 24 hours on 1 page"), and the headline names the same finding as the first top risk.

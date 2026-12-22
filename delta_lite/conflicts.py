@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .llm import Claude
-from .questions import CONFLICT_QUESTIONS, expected_rating, option_probabilities, top_choice
+from .questions import CONFLICT_QUESTIONS, SCOPE_GATE, expected_rating, option_probabilities, top_choice
 
 # ---------- numbers (code only) ----------
 DURATION_DAYS = {"hour": 1 / 24, "hours": 1 / 24, "day": 1, "days": 1, "business days": 1, "business_days": 1,
@@ -114,6 +114,7 @@ def wording_pairs(claude: Claude, topic: str, facts: list[dict], *, audit_id: st
     """
     listing = "\n".join(
         f"[{f['id']}] Q: {f['customer_question']} | value: {f['value']} {f['unit']} | conditions: {f['conditions'] or '-'}"
+        f" | scope: {scope_text(f)}"
         f" | quote: \"{f['exact_quote']}\" | page: {f['url']}"
         for f in facts
     )
@@ -128,7 +129,9 @@ Facts (id in brackets):
 Rewrite each statement in your head into one plain normalised claim, then list pairs of facts that might give a
 customer different answers to the same question (different amounts, opposite yes/no, an item covered on one page
 and excluded on another, missing or contradictory conditions). Skip pairs that clearly say the same thing or
-clearly apply to different situations. reason: one short line naming the difference.""",
+clearly apply to different situations: a different carrier, country, product, plan or party (what the buyer
+gets versus what the company or seller pays) is a different situation, not a conflict.
+reason: one short line naming the difference.""",
         PAIR_SCHEMA, effort="low", audit_id=audit_id, step="conflicts",
     )
     ids = {f["id"] for f in facts}
@@ -139,6 +142,26 @@ clearly apply to different situations. reason: one short line naming the differe
             seen.add((a, b))
             pairs.append({"fact_a": a, "fact_b": b, "source": "wording", "reason": p["reason"]})
     return pairs
+
+
+def _norm_scope(v: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", v.lower())
+
+
+def scope_clash(a: dict, b: dict) -> str | None:
+    """Code check before any model: both facts name a scope field and the values differ (USPS vs Canada Post).
+    Returns the field that clashes, or None. A fact with no value for a field is general and never clashes."""
+    sa, sb = a.get("scope") or {}, b.get("scope") or {}
+    for k in sa.keys() & sb.keys():
+        x, y = _norm_scope(sa[k]), _norm_scope(sb[k])
+        if x and y and x != y and x not in y and y not in x:
+            return k
+    return None
+
+
+def scope_text(f: dict) -> str:
+    sc = f.get("scope") or {}
+    return ", ".join(f"{k}: {v}" for k, v in sc.items()) or "general"
 
 
 def find_candidates(claude: Claude, facts: list[dict], max_candidates: int, *,
@@ -155,6 +178,8 @@ def find_candidates(claude: Claude, facts: list[dict], max_candidates: int, *,
         for a, b in itertools.combinations(group, 2):
             if normalize_ws(a["exact_quote"]) == normalize_ws(b["exact_quote"]):
                 continue
+            if scope_clash(a, b):
+                continue  # different carriers, regions, products, plans or parties: not comparable
             qa, qb = parse_quantity(a["value"], a["unit"]), parse_quantity(b["value"], b["unit"])
             if qa and qb and qa.dimension == qb.dimension:
                 if reason := numeric_difference(a, b):
@@ -207,6 +232,10 @@ def _same_value(f: dict, g: dict) -> bool:
     return normalize_ws(f"{f['value']} {f['unit']}") == normalize_ws(f"{g['value']} {g['unit']}")
 
 
+MAJORITY = "value stated on the most pages"
+NO_RULE = "no rule decides (same authority, no dates): a human must choose"
+
+
 def apply_majority_rule(conflicts: list, fd: dict[int, dict]) -> list:
     """For conflicts no page rule could settle, the value stated on more distinct pages wins (code only).
 
@@ -214,22 +243,28 @@ def apply_majority_rule(conflicts: list, fd: dict[int, dict]) -> list:
     """
     changed = []
     for c in conflicts:
+        if c.canonical_rule and c.canonical_rule.startswith(MAJORITY):
+            c.canonical_fact_id, c.canonical_rule = None, NO_RULE  # recount: this rule is ours to redo on a resume
+            changed.append(c)
         if c.canonical_fact_id or c.fact_a_id not in fd or c.fact_b_id not in fd:
             continue
         fa, fb = fd[c.fact_a_id], fd[c.fact_b_id]
         if not (parse_quantity(fa["value"], fa["unit"]) and parse_quantity(fb["value"], fb["unit"])):
             continue  # counting pages only makes sense for numbers; wording conflicts go to a human
         topic = fa.get("canonical_topic") or fa["topic"]
-        peers = [f for f in fd.values() if (f.get("canonical_topic") or f["topic"]) == topic]
+        # Only rules for the same case count: UPS labels at 15 days say nothing about FedEx labels.
+        peers = [f for f in fd.values() if (f.get("canonical_topic") or f["topic"]) == topic
+                 and not scope_clash(f, fa) and not scope_clash(f, fb)]
         pages_a = {f["article_id"] for f in peers if _same_value(f, fa)}
         pages_b = {f["article_id"] for f in peers if _same_value(f, fb)}
         if len(pages_a) == len(pages_b):
             continue
         win, n_win, n_lose = (fa, len(pages_a), len(pages_b)) if len(pages_a) > len(pages_b) else (fb, len(pages_b), len(pages_a))
         c.canonical_fact_id = win["id"]
-        c.canonical_rule = (f"value stated on the most pages ({n_win} pages vs {n_lose}); no page is more "
+        c.canonical_rule = (f"{MAJORITY} ({n_win} pages vs {n_lose}); no page is more "
                             "authoritative or more recent")
-        changed.append(c)
+        if c not in changed:
+            changed.append(c)
     return changed
 
 
@@ -237,15 +272,25 @@ def apply_majority_rule(conflicts: list, fd: dict[int, dict]) -> list:
 def conflict_state(fa: dict, art_a: dict, fb: dict, art_b: dict) -> dict[str, Any]:
     def side(f: dict, art: dict) -> dict:
         return {"quote": f["exact_quote"], "value": f"{f['value']} {f['unit']}".strip(), "conditions": f["conditions"],
-                "page_title": art.get("title"), "url": f["url"], "page_last_updated": art.get("last_updated")}
+                "scope": f.get("scope") or {}, "page_title": art.get("title"), "url": f["url"], "page_last_updated": art.get("last_updated")}
     return {"customer_question": fa["customer_question"], "statement_a": side(fa, art_a), "statement_b": side(fb, art_b)}
 
 
+SAME_SITUATION_MIN = 0.5
+
+
 def judge_conflict(drex, state: dict, *, audit_id: str | None = None) -> dict[str, Any]:
+    """The scope gate first; only pairs about the same situation get the conflict questions."""
+    gate = drex.system_one(state, SCOPE_GATE, audit_id=audit_id, step="conflicts", purpose="scope_gate")
+    p_same = option_probabilities(gate["answers"])["same_situation"]["yes"]
+    if p_same < SAME_SITUATION_MIN:
+        return {"p_same_situation": p_same, "p_conflict": 0.0, "risk_probs": {}, "risk_type": None,
+                "severity_probs": {}, "expected_severity": 0.0}
     data = drex.system_one(state, CONFLICT_QUESTIONS, audit_id=audit_id, step="conflicts", purpose="judge_conflict")
     probs = option_probabilities(data["answers"])
     sev = probs["severity"]
     return {
+        "p_same_situation": p_same,
         "p_conflict": probs["is_conflict"]["yes"],
         "risk_probs": probs["risk_type"],
         "risk_type": top_choice(probs["risk_type"]),

@@ -67,3 +67,28 @@ def test_codes_are_not_stored_in_clear(db):
     with db.session() as s:
         rows = s.exec(__import__("sqlmodel").select(CodeUse)).all()
     assert rows and all("secret" not in r.code_hash for r in rows)
+
+
+def test_old_databases_get_new_columns(tmp_path):
+    import sqlite3
+    from delta_lite.db import DB
+    path = str(tmp_path / "old.db")
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE fact (id INTEGER PRIMARY KEY, audit_id VARCHAR, article_id INTEGER, topic VARCHAR, "
+                "canonical_topic VARCHAR, customer_question VARCHAR, value VARCHAR, unit VARCHAR, conditions VARCHAR, "
+                "exact_quote VARCHAR, url VARCHAR, quote_ok BOOLEAN)")
+    con.commit(); con.close()
+    DB(path)
+    cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(fact)")}
+    assert "scope" in cols
+
+
+def test_a_human_review_decides_how_a_finding_counts(tmp_path):
+    import json
+    from delta_lite.reviews import load_reviews
+    (tmp_path / "a1.json").write_text(json.dumps({"conflicts": {
+        "1": {"verdict": "confirmed", "note": "checked"}, "2": {"verdict": "not_a_conflict", "note": "different parties"},
+        "3": {"verdict": "maybe"}}}))
+    r = load_reviews("a1", str(tmp_path))
+    assert set(r) == {"1", "2"}  # unknown verdicts are ignored, never guessed
+    assert load_reviews("missing", str(tmp_path)) == {}

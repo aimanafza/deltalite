@@ -6,6 +6,9 @@ import unicodedata
 
 from .llm import Claude, cached_block
 
+# Who or what a rule is for. Two rules with different scopes (USPS vs Canada Post, buyer vs seller) never conflict.
+SCOPE_KEYS = ("carrier", "region", "party", "product", "plan")
+
 FACT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -19,9 +22,15 @@ FACT_SCHEMA = {
                     "value": {"type": "string"},
                     "unit": {"type": "string"},
                     "conditions": {"type": "string"},
+                    "scope": {
+                        "type": "object",
+                        "properties": {k: {"type": "string"} for k in SCOPE_KEYS},
+                        "required": list(SCOPE_KEYS),
+                        "additionalProperties": False,
+                    },
                     "exact_quote": {"type": "string"},
                 },
-                "required": ["topic", "customer_question", "value", "unit", "conditions", "exact_quote"],
+                "required": ["topic", "customer_question", "value", "unit", "conditions", "scope", "exact_quote"],
                 "additionalProperties": False,
             },
         }
@@ -42,6 +51,13 @@ For each fact return:
 - value: the answer in a few words. For numbers, only the number ("30", "4.99", "20"). For yes/no rules, "yes" or "no".
 - unit: days, hours, weeks, months, years, USD, EUR, GBP, percent, items, or text when there is no unit.
 - conditions: when the fact applies or stops applying ("only for items bought with Return Guarantee"), or "".
+- scope: who or what the rule is limited to, from the article (its title counts: a page titled "FedEx Shipping
+  Labels" is about FedEx). Fill each field with a short name, or "" when the rule is not limited that way:
+  carrier (USPS, FedEx, Canada Post, Royal Mail...), region (US, UK, EU, Canada, domestic, international...),
+  party (buyer, seller, or who pays: "Etsy", "seller"), product (a product, feature or item type, e.g. "shipping
+  label", "Etsy Ads", "digital download"), plan (a subscription tier or programme, e.g. "Plus", "Purchase
+  Protection"). When one sentence lists different values per carrier or region, write one fact per carrier or
+  region, each with its own scope and the same exact_quote.
 - exact_quote: the sentence or phrase that states the fact, copied character for character from the article.
   Do not fix typos, change punctuation or join sentences. If you cannot copy it exactly, leave the fact out.
 
@@ -63,6 +79,16 @@ def quote_in_text(quote: str, text: str) -> bool:
     return len(q) >= 8 and q in normalize(text)
 
 
+def clean_scope(scope: dict | None) -> dict:
+    """Keep only the known keys with a real value. "", "any", "all", "n/a" mean not limited that way."""
+    out = {}
+    for k in SCOPE_KEYS:
+        v = re.sub(r"\s+", " ", str((scope or {}).get(k) or "")).strip()
+        if v and v.lower() not in ("any", "all", "n/a", "none", "general", "-"):
+            out[k] = v
+    return out
+
+
 def extract_facts(claude: Claude, title: str, url: str, text: str, *, audit_id: str | None = None) -> list[dict]:
     """Returns facts with `quote_ok` set by code. Callers keep only quote_ok facts for every later step."""
     out = claude.json_call(
@@ -77,7 +103,9 @@ def extract_facts(claude: Claude, title: str, url: str, text: str, *, audit_id: 
     )
     facts = []
     for f in out.get("facts", []):
+        scope = clean_scope(f.pop("scope", None))
         f = {k: (v or "").strip() for k, v in f.items()}
+        f["scope"] = scope
         f["topic"] = re.sub(r"[^a-z0-9_]+", "_", f["topic"].lower()).strip("_") or "other"
         f["url"] = url
         f["quote_ok"] = quote_in_text(f["exact_quote"], text)
@@ -85,4 +113,4 @@ def extract_facts(claude: Claude, title: str, url: str, text: str, *, audit_id: 
     return facts
 
 
-__all__ = ["extract_facts", "quote_in_text", "normalize", "FACT_SCHEMA", "cached_block"]
+__all__ = ["extract_facts", "clean_scope", "SCOPE_KEYS", "quote_in_text", "normalize", "FACT_SCHEMA", "cached_block"]

@@ -1,0 +1,12 @@
+{
+  "conflicts": {
+    "81": {
+      "verdict": "confirmed",
+      "note": "Checked both live pages on 2026-12-22. 'FedEx Shipping Labels on Etsy' says unused FedEx labels can be refunded within 10 days of purchase; 'How to Refund Shipping Labels Purchased Through Etsy' lists FedEx: less than 15 days old. Same carrier, same label, different answers."
+    },
+    "109": {
+      "verdict": "not_a_conflict",
+      "note": "Checked both live pages on 2026-12-22. 'Why Is an Order or Payment in My Shop Still Processing?' is about a seller cancelling from their Orders page, which waits until processing ends. 'How to Cancel an Order on Etsy' is about a buyer asking the seller to cancel. Different parties, so not a contradiction."
+    }
+  }
+}

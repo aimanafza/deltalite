@@ -41,27 +41,47 @@ def client(db, handler, **kw):
                       sleep=lambda s: None, **kw)
 
 
+GATE = {"model": "drex-max-v2", "answers": {"same_situation": {"type": "noul", "noul": 0.9, "confidence": 0.9}},
+        "usage": {"input_tokens": 200}, "evaluation_time_ms": 90}
+
+
 def test_request_shape_and_logging(db):
-    seen = {}
+    seen = []
 
     def handler(req):
-        seen["url"] = str(req.url)
-        seen["auth"] = req.headers["authorization"]
-        seen["body"] = json.loads(req.content)
-        return httpx.Response(200, json=RESPONSE)
+        body = json.loads(req.content)
+        seen.append({"url": str(req.url), "auth": req.headers["authorization"], "body": body})
+        return httpx.Response(200, json=GATE if "same_situation" in body["questions"] else RESPONSE)
 
     out = judge_conflict(client(db, handler), {"statement_a": {}, "statement_b": {}}, audit_id="a1")
-    assert seen["url"] == "https://console.nace.ai/v1/systemone"
-    assert seen["auth"] == "Bearer nace_sk_test"
-    assert seen["body"]["model"] == "drex-max-v2"
-    assert set(seen["body"]["questions"]) == {"is_conflict", "risk_type", "severity"}
-    assert seen["body"]["questions"]["risk_type"]["criteria"] == CONFLICT_QUESTIONS["risk_type"]["criteria"]
-    assert isinstance(seen["body"]["questions"]["severity"]["criteria"], list)
-    assert out["p_conflict"] == 0.91 and out["risk_type"] == "money"
-    [row] = db.all(ApiCall, "a1")
-    assert row.provider == "drex" and row.input_tokens == 1000
+    gate, judge = seen
+    assert set(gate["body"]["questions"]) == {"same_situation"}  # the scope gate is asked first, on its own
+    assert judge["url"] == "https://console.nace.ai/v1/systemone"
+    assert judge["auth"] == "Bearer nace_sk_test"
+    assert judge["body"]["model"] == "drex-max-v2"
+    assert set(judge["body"]["questions"]) == {"is_conflict", "risk_type", "severity"}
+    assert judge["body"]["questions"]["risk_type"]["criteria"] == CONFLICT_QUESTIONS["risk_type"]["criteria"]
+    assert isinstance(judge["body"]["questions"]["severity"]["criteria"], list)
+    assert out["p_conflict"] == 0.91 and out["risk_type"] == "money" and out["p_same_situation"] == 0.9
+    rows = db.all(ApiCall, "a1")
+    assert [r.provider for r in rows] == ["drex", "drex"]
+    row = [r for r in rows if r.input_tokens == 1000][0]
     assert row.cost_usd == pytest.approx(1000 * 0.04 / 1e6)
     assert row.latency_ms == 412
+
+
+def test_different_situations_never_reach_the_conflict_question(db):
+    asked = []
+
+    def handler(req):
+        body = json.loads(req.content)
+        asked.append(set(body["questions"]))
+        gate = {**GATE, "answers": {"same_situation": {"type": "noul", "noul": 0.1, "confidence": 0.9}}}
+        return httpx.Response(200, json=gate)
+
+    out = judge_conflict(client(db, handler), {"statement_a": {}, "statement_b": {}}, audit_id="a2")
+    assert asked == [{"same_situation"}]
+    assert out["p_conflict"] == 0.0 and out["p_same_situation"] == 0.1
 
 
 def test_retries_429_then_succeeds(db):

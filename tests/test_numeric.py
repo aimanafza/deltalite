@@ -74,3 +74,49 @@ def test_majority_rule_ignores_wording_conflicts():
     fd = {1: {**f(1, "yes", "text"), "article_id": 10}, 2: {**f(2, "no", "text"), "article_id": 11},
           3: {**f(3, "no", "text"), "article_id": 12}}
     assert apply_majority_rule([Conflict(audit_id="x", fact_a_id=1, fact_b_id=2, source="wording")], fd) == []
+
+
+# ---------- scope: rules for different carriers, regions or parties are never compared ----------
+from delta_lite.conflicts import find_candidates, scope_clash  # noqa: E402
+from delta_lite.extract import clean_scope  # noqa: E402
+
+
+def _f(i, value, scope, article):
+    return {"id": i, "article_id": article, "canonical_topic": "label_refund_window", "topic": "label_refund_window",
+            "customer_question": "How long can I refund a label?", "value": value, "unit": "days", "conditions": "",
+            "exact_quote": f"refund within {value} days ({i})", "url": f"https://x/{article}", "scope": scope}
+
+
+def test_different_carriers_never_become_candidates():
+    usps, canada, fedex_page, fedex_list = (_f(1, "30", {"carrier": "USPS"}, 25), _f(2, "15", {"carrier": "Canada Post"}, 35),
+                                            _f(3, "10", {"carrier": "FedEx"}, 28), _f(4, "15", {"carrier": "FedEx"}, 5))
+    assert scope_clash(usps, canada) == "carrier"
+    assert scope_clash(fedex_page, fedex_list) is None
+    pairs = {(c["fact_a"], c["fact_b"]) for c in find_candidates(None, [usps, canada, fedex_page, fedex_list], 50)}
+    assert pairs == {(3, 4)}  # only FedEx 10 vs FedEx 15 is a real comparison
+
+
+def test_a_general_rule_is_still_compared_with_a_specific_one():
+    assert scope_clash(_f(1, "30", {}, 1), _f(2, "15", {"carrier": "USPS"}, 2)) is None
+
+
+def test_scope_cleaning_drops_empty_and_catch_all_values():
+    assert clean_scope({"carrier": " USPS ", "region": "", "party": "any", "product": "n/a", "plan": "x"}) == \
+        {"carrier": "USPS", "plan": "x"}
+
+
+def test_page_majority_counts_only_rules_for_the_same_case():
+    from types import SimpleNamespace
+    from delta_lite.conflicts import apply_majority_rule
+    fedex_list, fedex_page = _f(1, "15", {"carrier": "FedEx"}, 5), _f(2, "10", {"carrier": "FedEx"}, 28)
+    others = [_f(3, "15", {"carrier": "UPS"}, 30), _f(4, "15", {"carrier": "Canada Post"}, 35)]
+    fd = {f["id"]: f for f in [fedex_list, fedex_page, *others]}
+    c = SimpleNamespace(fact_a_id=1, fact_b_id=2, canonical_fact_id=None, canonical_rule=None)
+    assert apply_majority_rule([c], fd) == []  # 1 page vs 1 page for FedEx: a human decides
+    assert c.canonical_fact_id is None
+
+
+def test_reasons_never_show_internal_fact_numbers_but_keep_values():
+    from delta_lite.report import readable_reason
+    assert readable_reason("315 says yes, while 320 says no") == "One page says yes, while the other says no"
+    assert readable_reason("14 days vs 30 days") == "14 days vs 30 days"
