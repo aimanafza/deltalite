@@ -145,7 +145,7 @@ def run_audit(deps: Deps, audit_id: str, start_at: str = "connect") -> dict:
             db.set_progress(audit_id, "audit", candidates=len(candidates))
 
             # ---------- 4. Judge conflicts (Drex) ----------
-            db.set_progress(audit_id, "audit", detail="Drex is judging candidate conflicts")
+            db.set_progress(audit_id, "audit", detail="Scoring candidate conflicts")
 
             def judge_pair(c: dict):
                 fa, fb = fd[c["fact_a"]], fd[c["fact_b"]]

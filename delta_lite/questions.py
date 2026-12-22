@@ -117,7 +117,7 @@ def option_probabilities(answers: dict[str, Any]) -> dict[str, dict[str, float]]
         elif kind == "choice":
             out[qid] = {k: float(v) for k, v in ans["probabilities"].items()}
         else:
-            raise ValueError(f"unknown Drex answer type for {qid!r}: {kind!r}")
+            raise ValueError(f"unknown scoring answer type for {qid!r}: {kind!r}")
     return out
 
 

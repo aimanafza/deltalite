@@ -36,7 +36,7 @@ class DrexClient:
                  model: str = "drex-max-v2", http: httpx.Client | None = None, max_retries: int = 3,
                  sleep=time.sleep):
         if not api_key:
-            raise DrexError("DREX_API_KEY is not set")
+            raise DrexError("JUDGE_API_KEY is not set")
         self.db = db
         self.model = model
         self.url = f"{base_url.rstrip('/')}/v1/systemone"
@@ -61,7 +61,7 @@ class DrexClient:
                 ms = (time.monotonic() - started) * 1000
                 self.db.log_call("drex", purpose, self.model, body, None, audit_id=audit_id, step=step,
                                  latency_ms=ms, error=f"transport: {e}")
-                raise DrexError(f"Drex unreachable: {e}") from e
+                raise DrexError(f"Scoring model unreachable: {e}") from e
             # 500 is retried once (per the docs); the capacity codes up to max_retries.
             limit = 1 if resp.status_code == 500 else self.max_retries
             if resp.status_code in RETRYABLE and attempt < limit:
@@ -76,7 +76,7 @@ class DrexClient:
         ms = (time.monotonic() - started) * 1000  # round trip including retries
         if resp.status_code != 200:
             err = (data or {}).get("error", {}) if isinstance(data, dict) else {}
-            msg = f"Drex {resp.status_code} {err.get('type', '')}: {err.get('message', resp.text[:300])}"
+            msg = f"Scoring model {resp.status_code} {err.get('type', '')}: {err.get('message', resp.text[:300])}"
             self.db.log_call("drex", purpose, self.model, body, data, audit_id=audit_id, step=step,
                              latency_ms=ms, error=msg)
             raise DrexError(msg)

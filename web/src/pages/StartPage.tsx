@@ -21,6 +21,56 @@ const COUNT_LABELS: Record<string, [string, string][]> = {
   fix: [["fixes", "fixes written"]],
 };
 
+// Share of a typical run's time each step takes (from the Vinted run), used to fill the bar.
+const WEIGHTS: Record<string, number> = { connect: 0.12, audit: 0.25, evaluate: 0.06, stress: 0.52, fix: 0.05 };
+const BOXES = 20;
+
+// Within a running step, use its own counters where they say how far along it is.
+function stepShare(key: string, counts: Record<string, number> = {}): number {
+  if (key === "connect" && counts.articles !== undefined) return Math.min(1, counts.articles / 50);
+  if (key === "evaluate" && counts.answered !== undefined) return Math.min(1, counts.answered / 20);
+  if (key === "stress" && counts.attempts !== undefined) return Math.min(1, counts.attempts / 20);
+  return 0.4;
+}
+
+function fraction(status: AuditStatus | null): number {
+  if (!status) return 0;
+  if (status.status === "done") return 1;
+  let f = 0;
+  for (const { key } of STEPS) {
+    const p = status.progress?.[key];
+    if (p?.state === "done") f += WEIGHTS[key];
+    else if (p?.state === "running") f += WEIGHTS[key] * stepShare(key, p.counts);
+  }
+  return Math.min(0.99, f);
+}
+
+function BoxBar({ status }: { status: AuditStatus | null }) {
+  const f = fraction(status);
+  const filled = Math.floor(f * BOXES);
+  const live = status?.status === "running" || status?.status === "queued";
+  const failed = status?.status === "failed";
+  const left = Math.max(1, Math.round((1 - f) * 15));
+  return (
+    <div className="boxbar-wrap">
+      <div className="boxbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(f * 100)}>
+        {Array.from({ length: BOXES }, (_, i) => (
+          <span key={i} className={`box ${i < filled ? "full" : i === filled && live ? "now" : ""} ${failed && i === filled ? "stop" : ""}`} />
+        ))}
+      </div>
+      <div className="boxbar-meta">
+        <span className="pct">{Math.round(f * 100)}%</span>
+        <span className="muted small">
+          {status?.status === "queued" ? "Waiting for the run ahead to finish"
+            : status?.status === "done" ? "Done"
+            : failed ? "Stopped"
+            : `About ${left} ${left === 1 ? "minute" : "minutes"} left`}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function StartPage() {
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -45,7 +95,10 @@ export default function StartPage() {
       try {
         const s = await getStatus(auditId);
         if (stop) return;
-        setStatus(s);
+        setStatus((prev) => {
+          if (prev?.status !== s.status) listAudits().then(setRecent).catch(() => {});
+          return s;
+        });
         if (s.status === "done") {
           setTimeout(() => nav(`/audits/${auditId}`), 900);
           return;
@@ -77,6 +130,11 @@ export default function StartPage() {
   }
 
   const running = status && (status.status === "queued" || status.status === "running");
+  const done = recent.filter((a) => a.status === "done" && a.id !== auditId && a.id !== EXAMPLE_AUDIT);
+  const ready = [
+    ...done.map((a) => ({ id: a.id, brand: a.brand, note: a.url.replace(/^https?:\/\//, "") })),
+    { id: EXAMPLE_AUDIT, brand: "Vinted US", note: "Example report, 50 public articles" },
+  ];
 
   return (
     <main className="wrap">
@@ -109,7 +167,7 @@ export default function StartPage() {
       {access && access.runs_left > 0 && (
         <form onSubmit={submit}>
           <h2 className="display pick-title">Choose a help center</h2>
-          <p className="sub">Each of these was checked first: public pages, crawling allowed, no bot wall. A run takes about five minutes.</p>
+          <p className="sub">Each of these was checked first: public pages, crawling allowed, no bot wall. A run takes about 15 minutes.</p>
           <div className="sites" role="radiogroup" aria-label="Help center">
             {access.sites.map((s) => (
               <label key={s.id} className={`site ${site === s.id ? "on" : ""}`}>
@@ -139,6 +197,7 @@ export default function StartPage() {
 
       {auditId && (
         <>
+          <BoxBar status={status} />
           <div className="progress" aria-live="polite">
             {STEPS.map((s, i) => {
               const p = status?.progress?.[s.key];
@@ -162,10 +221,25 @@ export default function StartPage() {
             {status?.status === "failed" && `Audit failed: ${status.error}`}
             {status?.status === "done" && "Report ready. Opening it now."}
           </div>
+          {running && (
+            <section className="wait">
+              <h2 className="display">While you wait</h2>
+              <p className="sub">These reports are finished and open to read. This page keeps running, and opens your report when it is ready.</p>
+              {ready.map((a) => (
+                <div className="recent-row" key={a.id}>
+                  <div>
+                    <div className="b">{a.brand}</div>
+                    <div className="muted small">{a.note}</div>
+                  </div>
+                  <a className="btn secondary small" href={`/audits/${a.id}`} target="_blank" rel="noreferrer">Read report</a>
+                </div>
+              ))}
+            </section>
+          )}
         </>
       )}
 
-      {recent.length > 0 && (
+      {!running && (
         <section className="recent">
 
           <h2 className="display">Recent</h2>
@@ -180,6 +254,15 @@ export default function StartPage() {
                 : <span className="muted small">{a.status}</span>}
             </div>
           ))}
+          {!recent.some((a) => a.id === EXAMPLE_AUDIT) && (
+            <div className="recent-row">
+              <div>
+                <div className="b">Vinted US</div>
+                <div className="muted small">Example report, 50 public articles</div>
+              </div>
+              <Link className="btn secondary small" to={`/audits/${EXAMPLE_AUDIT}`}>Open report</Link>
+            </div>
+          )}
         </section>
       )}
     </main>

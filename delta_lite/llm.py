@@ -82,8 +82,8 @@ class Claude:
             self.db.log_call("claude", purpose, model, _log_req(req), None, audit_id=audit_id, step=step,
                              latency_ms=(time.monotonic() - started) * 1000, error=str(e))
             if is_account_error(e):
-                raise ClaudeAccountError(f"Claude account cannot make calls ({purpose}): {e}") from e
-            raise ClaudeError(f"Claude {purpose} failed: {e}") from e
+                raise ClaudeAccountError(f"Language model account cannot make calls ({purpose}): {e}") from e
+            raise ClaudeError(f"Language model {purpose} failed: {e}") from e
 
         u = resp.usage
         inp, out = u.input_tokens or 0, u.output_tokens or 0
@@ -98,13 +98,13 @@ class Claude:
             latency_ms=(time.monotonic() - started) * 1000, error=resp.stop_reason if bad else None,
         )
         if resp.stop_reason == "refusal":
-            raise ClaudeError(f"Claude declined the {purpose} request")
+            raise ClaudeError(f"Language model declined the {purpose} request")
         if resp.stop_reason == "max_tokens":
-            raise ClaudeError(f"Claude ran out of tokens on {purpose}")
+            raise ClaudeError(f"Language model ran out of tokens on {purpose}")
         try:
             return json.loads(text)
         except json.JSONDecodeError as e:
-            raise ClaudeError(f"Claude returned invalid JSON for {purpose}") from e
+            raise ClaudeError(f"Language model returned invalid JSON for {purpose}") from e
 
 
 def _log_req(req: dict) -> dict:
