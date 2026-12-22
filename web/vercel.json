@@ -1,1 +1,7 @@
-{ "rewrites": [{ "source": "/((?!api/|snapshots/|assets/).*)", "destination": "/index.html" }] }
+{
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/((?!api/|snapshots/|assets/).*)", "destination": "/index.html" }]
+}
