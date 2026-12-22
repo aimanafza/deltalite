@@ -3,7 +3,10 @@ import type { AuditStatus, Snapshot } from "./types";
 /** The saved audit the start page offers as an example (the Vinted US run). */
 export const EXAMPLE_AUDIT = (import.meta.env.VITE_EXAMPLE_AUDIT as string | undefined) || "7fae6b91";
 
-const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+/** API origin. Accepts "api.example.com" as well as "https://api.example.com/": without a scheme the
+ * browser would treat it as a path on this site and get this site's own page back. */
+const RAW = ((import.meta.env.VITE_API_URL as string | undefined) ?? "").trim().replace(/\/+$/, "");
+const BASE = RAW && !/^https?:\/\//.test(RAW) ? `https://${RAW}` : RAW;
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
