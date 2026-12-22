@@ -83,6 +83,20 @@ Runs the three conflict questions on `calibration/examples.json` and prints ever
 
 Runs the tests. Every external API is faked.
 
+## Who can run an audit on the web app
+
+The web app only starts audits on help centers in `delta_lite/presets.py`, each crawled in full beforehand
+(public, robots.txt allows it, no bot wall). A run needs a single-use access code:
+
+- `ACCESS_CODES`: comma-separated codes. Each one starts one audit. With none set, the web app cannot start audits.
+- `MAX_RUNS` (default 2): hard cap on runs, whatever codes exist.
+- Used codes are stored only as SHA-256 hashes. A run that fails before any model call (e.g. the site
+  blocked the crawler) gives its code back. Eight wrong codes from one client lock it out for an hour.
+- Keep the database on a volume (`DB_PATH=/data/delta_lite.db`): without one, a redeploy forgets which
+  codes were used.
+
+The CLI is not gated: it runs on your machine with your keys.
+
 ## Architecture
 
 ```

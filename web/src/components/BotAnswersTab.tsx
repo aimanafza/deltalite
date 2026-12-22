@@ -10,7 +10,7 @@ export default function BotAnswersTab({ snap }: { snap: Snapshot }) {
   return (
     <>
       <p className="summary">{c.wrong_answers} wrong and {c.partly_correct} partly correct out of {c.bot_questions} questions.</p>
-      <p className="muted small">The bot is a simulation built only from the crawled public articles. The brand's real chat was never contacted. Drex graded every answer against the extracted fact.</p>
+      <p className="muted small">The bot is a simulation built only from the crawled public articles. The brand's real chat was never contacted. Every answer was graded against the quoted fact, separately from the bot.</p>
       <div style={{ marginTop: 12, borderTop: "1px solid var(--line)" }}>
         {answers.length === 0 && <div className="empty">No answers graded.</div>}
         {answers.map((a) => (
@@ -34,7 +34,7 @@ export default function BotAnswersTab({ snap }: { snap: Snapshot }) {
             </div>
             <div>
               <span className={`tag ${a.verdict === "wrong" ? "solid" : ""}`}>{VERDICT[a.verdict]}</span>
-              <div style={{ marginTop: 10 }}><Confidence p={a.confidence ?? 0} label="Drex confidence" /></div>
+              <div style={{ marginTop: 10 }}><Confidence p={a.confidence ?? 0} label="confidence" /></div>
             </div>
           </div>
         ))}

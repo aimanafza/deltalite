@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { EXAMPLE_AUDIT, getStatus, listAudits, startAudit } from "../api";
+import { EXAMPLE_AUDIT, getAccess, getStatus, listAudits, startAudit, type Access } from "../api";
 import type { AuditStatus } from "../types";
 import { DeltaMark, ChevronRight } from "../components/ui";
 
@@ -24,8 +24,9 @@ const COUNT_LABELS: Record<string, [string, string][]> = {
 export default function StartPage() {
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
-  const [url, setUrl] = useState("");
-  const [brand, setBrand] = useState("");
+  const [site, setSite] = useState("");
+  const [code, setCode] = useState("");
+  const [access, setAccess] = useState<Access | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<AuditStatus | null>(null);
@@ -34,6 +35,7 @@ export default function StartPage() {
 
   useEffect(() => {
     listAudits().then(setRecent).catch(() => setRecent([]));
+    getAccess().then(setAccess).catch(() => setAccess(null));
   }, [auditId]);
 
   useEffect(() => {
@@ -63,11 +65,12 @@ export default function StartPage() {
     setError(null);
     setBusy(true);
     try {
-      const { id } = await startAudit(url.trim(), brand.trim());
+      const { id } = await startAudit(site, code.trim());
+      setCode("");
       setStatus(null);
       setParams({ audit: id });
     } catch (err) {
-      setError(`Could not start the audit: ${(err as Error).message}`);
+      setError((err as Error).message);
     } finally {
       setBusy(false);
     }
@@ -95,24 +98,43 @@ export default function StartPage() {
         </div>
       </section>
 
-      <form onSubmit={submit}>
-        <div className="ruled">
-          <div className="rrow">
-            <label htmlFor="url">Help center:</label>
-            <input id="url" type="url" required placeholder="https://www.example.com/help" value={url} onChange={(e) => setUrl(e.target.value)} />
-          </div>
-          <div className="rrow">
-            <label htmlFor="brand">Brand:</label>
-            <input id="brand" required placeholder="Example" value={brand} onChange={(e) => setBrand(e.target.value)} />
-          </div>
+      {access && access.runs_left === 0 && !auditId && (
+        <div className="closed">
+          <h2 className="display">{access.runs_used > 0 ? "Runs used" : "Runs closed"}</h2>
+          <p className="sub">{access.runs_used > 0
+            ? `This demo allowed ${access.runs_used} live ${access.runs_used === 1 ? "audit" : "audits"}, and ${access.runs_used === 1 ? "it has" : "they have"} run. The reports below and the example stay open to read.`
+            : "Live audits are not open right now. The example report shows a full run."}</p>
         </div>
-        <div className="form-foot">
-          <p className="note muted small">Public pages only. Claude extracts and writes, Drex makes the calls, code checks what can be checked exactly, and anything uncertain goes to a human.</p>
-          <button className="cta" type="submit" disabled={busy || !!running}>
-            {running ? "Running" : "Run the audit"}<ChevronRight />
-          </button>
-        </div>
-      </form>
+      )}
+      {access && access.runs_left > 0 && (
+        <form onSubmit={submit}>
+          <h2 className="display pick-title">Choose a help center</h2>
+          <p className="sub">Each of these was checked first: public pages, crawling allowed, no bot wall. A run takes about five minutes.</p>
+          <div className="sites" role="radiogroup" aria-label="Help center">
+            {access.sites.map((s) => (
+              <label key={s.id} className={`site ${site === s.id ? "on" : ""}`}>
+                <input type="radio" name="site" value={s.id} checked={site === s.id} onChange={() => setSite(s.id)} required />
+                <span className="tick" aria-hidden="true" />
+                <span className="b">{s.brand}</span>
+                <span className="u">{s.url.replace(/^https?:\/\//, "")}</span>
+                <span className="blurb">{s.blurb}</span>
+              </label>
+            ))}
+          </div>
+          <div className="ruled">
+            <div className="rrow">
+              <label htmlFor="code">Access code:</label>
+              <input id="code" required autoComplete="off" spellCheck={false} placeholder="One-time code" value={code} onChange={(e) => setCode(e.target.value)} />
+            </div>
+          </div>
+          <div className="form-foot">
+            <p className="note muted small">Runs are by invitation: each code starts one audit. Public pages only. Every finding links to its source page and quote, and anything uncertain goes to a human.</p>
+            <button className="cta" type="submit" disabled={busy || !!running || !site || !code.trim()}>
+              {running ? "Running" : "Run the audit"}<ChevronRight />
+            </button>
+          </div>
+        </form>
+      )}
       {error && <div className="error">{error}</div>}
 
       {auditId && (

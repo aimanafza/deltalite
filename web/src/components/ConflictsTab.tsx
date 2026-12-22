@@ -19,7 +19,7 @@ export default function ConflictsTab({ snap, openId, onOpen }: { snap: Snapshot;
           return <button key={k} type="button" className={`chip ${filter === k ? "on" : ""}`} onClick={() => setFilter(k)}>{label} {n}</button>;
         })}
       </div>
-      <p className="muted small" style={{ marginBottom: 12 }}>Ranked by severity times confidence. "All" hides conflicts Drex scored below the review threshold; the Dropped filter shows them.</p>
+      <p className="muted small" style={{ marginBottom: 12 }}>Ranked by severity times confidence. "All" hides conflicts scored below the review threshold; the Dropped filter shows them.</p>
       <div className="rows">
         {rows.length === 0 && <div className="empty">Nothing here.</div>}
         {rows.map((c) => (
@@ -87,10 +87,10 @@ function ConflictPanel({ c, onClose }: { c: Conflict; onClose: () => void }) {
           ))}
         </div>
         <dl className="kv">
-          <dt>Found by</dt><dd>{c.source === "numeric" ? "Code: the numbers differ" : "Claude normalised the wording"} ({c.reason})</dd>
-          <dt>Drex: is a conflict</dt><dd>{pct(c.p_conflict)} yes</dd>
-          <dt>Drex: risk</dt><dd className="probs">{Object.entries(c.risk_probs).sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k}>{k} {pct(v)}</span>)}</dd>
-          <dt>Drex: severity</dt><dd className="probs">{sevs.map(([k, v]) => <span key={k}>{k}/5 {pct(v)}</span>)} <span>expected {c.expected_severity.toFixed(2)}</span></dd>
+          <dt>Found by</dt><dd>{c.source === "numeric" ? "Code: the numbers differ" : "The wording differs"} ({c.reason})</dd>
+          <dt>Probability of a conflict</dt><dd>{pct(c.p_conflict)}</dd>
+          <dt>Risk</dt><dd className="probs">{Object.entries(c.risk_probs).sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k}>{k} {pct(v)}</span>)}</dd>
+          <dt>Severity</dt><dd className="probs">{sevs.map(([k, v]) => <span key={k}>{k}/5 {pct(v)}</span>)} <span>expected {c.expected_severity.toFixed(2)}</span></dd>
           <dt>Canonical value</dt><dd>{c.canonical_rule ?? "not decided"}</dd>
         </dl>
       </aside>

@@ -25,11 +25,18 @@ async function json<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function startAudit(url: string, brand: string, limit = 50): Promise<{ id: string }> {
+export type Site = { id: string; brand: string; url: string; blurb: string };
+export type Access = { runs_left: number; runs_used: number; max_runs: number; sites: Site[] };
+
+export async function getAccess(): Promise<Access> {
+  return json(await fetch(`${BASE}/api/access`));
+}
+
+export async function startAudit(site: string, code: string): Promise<{ id: string }> {
   return json(await fetch(`${BASE}/api/audits`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url, brand, limit }),
+    body: JSON.stringify({ site, code }),
   }));
 }
 

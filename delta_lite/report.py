@@ -37,6 +37,12 @@ def headline(counts: dict, shopper_summary: dict, top_conflict_topic: str | None
     return f"No high-confidence problems across {counts['facts']} verified facts"
 
 
+def public_usage(u: dict[str, Any]) -> dict[str, Any]:
+    """What the public report shows about cost: the total and the call count. Per-provider detail stays local
+    (python cli.py usage)."""
+    return {"total_cost_usd": u.get("total_cost_usd", 0.0), "calls": u.get("calls", 0)}
+
+
 def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.40) -> dict[str, Any]:
     audit = db.get(Audit, audit_id)
     arts = {a.id: a for a in db.all(Article, audit_id)}
@@ -152,7 +158,7 @@ def build_snapshot(db: DB, audit_id: str, flag: float = 0.85, review: float = 0.
         "facts": [fact_out(f) for f in facts.values()],
         "conflicts": conflicts, "stale": stale, "broken_links": links, "bot_answers": answers,
         "shopper": {"summary": shopper_summary, "runs": runs}, "fixes": fixes,
-        "usage": usage_summary(db, audit_id),
+        "usage": public_usage(usage_summary(db, audit_id)),
     }
 
 

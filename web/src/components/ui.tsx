@@ -35,7 +35,7 @@ export const pct = (p: number | null | undefined) => `${Math.round((p ?? 0) * 10
 /** Thin bar in the accent color: the only place, with severity, where the accent appears. */
 export function Confidence({ p, label }: { p: number; label: string }) {
   return (
-    <div className="conf" title={`Drex probability ${p.toFixed(3)}`}>
+    <div className="conf" title={`Probability ${p.toFixed(3)}`}>
       <div className="bar"><i style={{ width: pct(p) }} /></div>
       <div className="txt">{pct(p)} {label}</div>
     </div>

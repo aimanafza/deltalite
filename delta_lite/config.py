@@ -57,6 +57,9 @@ class Config:
     db_path: str = field(default_factory=lambda: _path("DB_PATH", "delta_lite.db"))
     snapshot_dir: str = field(default_factory=lambda: _path("SNAPSHOT_DIR", "snapshots"))
     cors_origins: str = field(default_factory=lambda: os.getenv("CORS_ORIGINS", "*"))
+    # Who may start a paid audit from the web app. No codes set means no one can (fail closed).
+    access_codes: str = field(default_factory=lambda: os.getenv("ACCESS_CODES", ""))
+    max_runs: int = field(default_factory=lambda: int(os.getenv("MAX_RUNS", "2")))
 
 
 # Words that make a help article worth reading first when the crawl has to choose (money and policy pages).

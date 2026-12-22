@@ -7,28 +7,39 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field, HttpUrl
 from sqlmodel import select
 
+from delta_lite.access import AccessError, Gate, parse_codes
 from delta_lite.config import Config
 from delta_lite.db import DB, Audit
 from delta_lite.jobs import Worker
-from delta_lite.report import build_snapshot, fixes_csv, fixes_markdown, usage_summary
+from delta_lite.presets import PRESETS, preset, preset_for_url
+from delta_lite.report import build_snapshot, fixes_csv, fixes_markdown
 
 logging.basicConfig(level=logging.INFO)
 cfg = Config()
 db = DB(cfg.db_path)
+gate = Gate(db, parse_codes(cfg.access_codes), cfg.max_runs)
 _worker: Worker | None = None
+log = logging.getLogger("delta_lite")
 
 
 def _run(audit_id: str) -> None:
     from delta_lite.wiring import build_deps
     from delta_lite.pipeline import run_audit
 
-    run_audit(build_deps(db, cfg), audit_id)
+    a = db.get(Audit, audit_id)
+    site = preset_for_url(a.url) if a else None
+    try:
+        run_audit(build_deps(db, cfg, prefix=site.get("prefix") if site else None), audit_id)
+    except Exception:
+        if gate.release_if_free(audit_id):  # failed before spending anything: the code works again
+            log.info("audit %s failed before any model call; its access code was released", audit_id)
+        raise
 
 
 @asynccontextmanager
@@ -50,9 +61,8 @@ app.add_middleware(CORSMiddleware, allow_origins=cors_origins(cfg.cors_origins),
 
 
 class NewAudit(BaseModel):
-    url: HttpUrl
-    brand: str = Field(min_length=1, max_length=80)
-    limit: int = Field(default=50, ge=1, le=200)
+    site: str = Field(min_length=1, max_length=40)  # a preset id: only checked help centers can be run
+    code: str = Field(min_length=1, max_length=64)
 
 
 @app.get("/health")
@@ -60,9 +70,24 @@ def health():
     return {"ok": True}
 
 
+@app.get("/api/access")
+def access():
+    """What the start page needs: the sites on offer and how many paid runs are left. Never the codes."""
+    return {"runs_left": gate.runs_left(), "runs_used": gate.used(), "max_runs": cfg.max_runs,
+            "sites": [{k: p[k] for k in ("id", "brand", "url", "blurb")} for p in PRESETS]}
+
+
 @app.post("/api/audits", status_code=202)
-def create(body: NewAudit):
-    a = Audit(url=str(body.url), brand=body.brand.strip(), limit=body.limit)
+def create(body: NewAudit, request: Request):
+    site = preset(body.site)
+    if not site:
+        raise HTTPException(400, "Pick one of the listed help centers.")
+    a = Audit(url=site["url"], brand=site["brand"], limit=site.get("limit", 50))
+    client = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+    try:
+        gate.consume(body.code, a.id, client)
+    except AccessError as e:
+        raise HTTPException(e.status, e.message)
     db.add(a)
     _worker.submit(a.id)
     return {"id": a.id}
@@ -100,11 +125,6 @@ def _snapshot(audit_id: str) -> dict:
 @app.get("/api/audits/{audit_id}")
 def report(audit_id: str):
     return _snapshot(audit_id)
-
-
-@app.get("/api/audits/{audit_id}/usage")
-def usage(audit_id: str):
-    return usage_summary(db, audit_id)
 
 
 @app.get("/api/audits/{audit_id}/fixes.md", response_class=PlainTextResponse)

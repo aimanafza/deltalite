@@ -280,7 +280,7 @@
   {
    "id": 32,
    "url": "https://www.vinted.com/help/740",
-   "title": "I can\u2019t send the item on time",
+   "title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -486,7 +486,7 @@
    "value": "5",
    "unit": "percent",
    "conditions": "Usually; the fee is calculated from several factors and varies. Applied to the item's or bundle's price.",
-   "exact_quote": "The Vinted fee typically includes a percentage of the item's or bundle's price, as well as a fixed fee \u2014 usually 5% + $0.70.",
+   "exact_quote": "The Vinted fee typically includes a percentage of the item's or bundle's price, as well as a fixed fee — usually 5% + $0.70.",
    "url": "https://www.vinted.com/help/5/342-vinted-fee",
    "article_title": "Vinted fee",
    "last_updated": null
@@ -514,7 +514,7 @@
    "value": "limited",
    "unit": "text",
    "conditions": "when paying for an item outside of Vinted's system",
-   "exact_quote": "If you pay for an item outside of Vinted\u2019s system, our support will be limited if there\u2019s an issue.",
+   "exact_quote": "If you pay for an item outside of Vinted’s system, our support will be limited if there’s an issue.",
    "url": "https://www.vinted.com/help/5/94-payment-methods",
    "article_title": "Payment methods",
    "last_updated": null
@@ -528,7 +528,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "when paying using the \"Buy now\" button",
-   "exact_quote": "When you pay using the \u201cBuy now\u201d button, your purchase is protected, and the Vinted fee is added automatically.",
+   "exact_quote": "When you pay using the “Buy now” button, your purchase is protected, and the Vinted fee is added automatically.",
    "url": "https://www.vinted.com/help/5/94-payment-methods",
    "article_title": "Payment methods",
    "last_updated": null
@@ -556,7 +556,7 @@
    "value": "only via parent or guardian account",
    "unit": "text",
    "conditions": "minors must buy through a parent or adult guardian's account and with their supervision",
-   "exact_quote": "Minors can only buy items on Vinted via a parent or adult guardian\u2019s account and with their supervision",
+   "exact_quote": "Minors can only buy items on Vinted via a parent or adult guardian’s account and with their supervision",
    "url": "https://www.vinted.com/help/5/94-payment-methods",
    "article_title": "Payment methods",
    "last_updated": null
@@ -584,7 +584,7 @@
    "value": "2",
    "unit": "business days",
    "conditions": "From the delivery date; buyers must press \"I have an issue\" in their order",
-   "exact_quote": "Buyers have 2 business days from the delivery date to press \u201cI have an issue\u201d in their order.",
+   "exact_quote": "Buyers have 2 business days from the delivery date to press “I have an issue” in their order.",
    "url": "https://www.vinted.com/help/5/1624-chargebacks-for-vinted-purchases",
    "article_title": "Chargebacks for Vinted purchases",
    "last_updated": null
@@ -668,7 +668,7 @@
    "value": "within a few hours",
    "unit": "text",
    "conditions": "Refund issued after the order is canceled, paid with Vinted Wallet",
-   "exact_quote": "We\u2019ll issue a refund to your Vinted Wallet\nwithin a few hours\nof the order\ncancellation\n.",
+   "exact_quote": "We’ll issue a refund to your Vinted Wallet\nwithin a few hours\nof the order\ncancellation\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -682,7 +682,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "Order paid by credit or debit card and canceled",
-   "exact_quote": "Once the order is\ncanceled\n, we\u2019ll issue a refund to your credit or debit card\nwithin\n5 business days\n.",
+   "exact_quote": "Once the order is\ncanceled\n, we’ll issue a refund to your credit or debit card\nwithin\n5 business days\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -696,7 +696,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "Order paid with Apple Pay and canceled",
-   "exact_quote": "we\u2019ll issue a refund to the bank account or card used with Apple Pay\nwithin 5 business days\n.",
+   "exact_quote": "we’ll issue a refund to the bank account or card used with Apple Pay\nwithin 5 business days\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -710,7 +710,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "Order paid with Google Pay and canceled",
-   "exact_quote": "we\u2019ll issue a refund to the bank account or card used with Google Pay\nwithin 5 business days\n.",
+   "exact_quote": "we’ll issue a refund to the bank account or card used with Google Pay\nwithin 5 business days\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -724,7 +724,7 @@
    "value": "within a few hours",
    "unit": "text",
    "conditions": "Split payment: Vinted Wallet portion refunded to Vinted Wallet; remaining amount goes to the other method",
-   "exact_quote": "we\u2019ll refund the amount paid from your Vinted Wallet\nwithin a few hours\nof the order\ncancellation\n.",
+   "exact_quote": "we’ll refund the amount paid from your Vinted Wallet\nwithin a few hours\nof the order\ncancellation\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -738,7 +738,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "Your refund will fully cover your expenses. This includes the item\u2019s price, shipping cost, and the\nVinted fee\n.",
+   "exact_quote": "Your refund will fully cover your expenses. This includes the item’s price, shipping cost, and the\nVinted fee\n.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -752,7 +752,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Payment fails or accidental double payment",
-   "exact_quote": "If\nthis happens you'll always be\nfully refunded\n. E\nven if you accidentally pay twice, we\u2019ll refund the second payment.",
+   "exact_quote": "If\nthis happens you'll always be\nfully refunded\n. E\nven if you accidentally pay twice, we’ll refund the second payment.",
    "url": "https://www.vinted.com/help/5/750-receiving-a-refund",
    "article_title": "Receiving a refund",
    "last_updated": null
@@ -822,7 +822,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "If you can't ship with that carrier; cancellation without negative feedback",
-   "exact_quote": "If you can\u2019t ship with that carrier,\nyou can cancel the order\nwithout receiving\nnegative feedback",
+   "exact_quote": "If you can’t ship with that carrier,\nyou can cancel the order\nwithout receiving\nnegative feedback",
    "url": "https://www.vinted.com/help/5/234-shipping-on-vinted",
    "article_title": "Shipping on Vinted",
    "last_updated": null
@@ -836,7 +836,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "If there's an issue with the order",
-   "exact_quote": "Buyers\ncan request a refund through Vinted if there\u2019s an issue with the order.",
+   "exact_quote": "Buyers\ncan request a refund through Vinted if there’s an issue with the order.",
    "url": "https://www.vinted.com/help/5/234-shipping-on-vinted",
    "article_title": "Shipping on Vinted",
    "last_updated": null
@@ -933,8 +933,8 @@
    "customer_question": "How long does a refund take after cancellation?",
    "value": "depends on payment method",
    "unit": "text",
-   "conditions": "Refund processing time depends on the buyer\u2019s payment method",
-   "exact_quote": "Refund processing time\ndepends on the buyer\u2019s payment method.",
+   "conditions": "Refund processing time depends on the buyer’s payment method",
+   "exact_quote": "Refund processing time\ndepends on the buyer’s payment method.",
    "url": "https://www.vinted.com/help/674",
    "article_title": "Order was canceled. What happened?",
    "last_updated": null
@@ -948,7 +948,7 @@
    "value": "2",
    "unit": "days",
    "conditions": "From being notified by Vinted that the item should have been delivered",
-   "exact_quote": "Press \u201cI have an issue\u201d in your order with the seller within 2 days from being notified by Vinted that the item should have been delivered.",
+   "exact_quote": "Press “I have an issue” in your order with the seller within 2 days from being notified by Vinted that the item should have been delivered.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -976,7 +976,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "After the seller requests the return",
-   "exact_quote": "You\u2019ll have\n5 business days to send the package\nafter the seller requests the return.",
+   "exact_quote": "You’ll have\n5 business days to send the package\nafter the seller requests the return.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -1004,7 +1004,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Only if all items in a bundle are SNAD do you return the whole order; otherwise only reported items unless counterfeit",
-   "exact_quote": "If only some items in the bundle are SNAD, you\u2019ll only need to return the items you reported, unless they\u2019re confirmed as counterfeit.",
+   "exact_quote": "If only some items in the bundle are SNAD, you’ll only need to return the items you reported, unless they’re confirmed as counterfeit.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -1018,7 +1018,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Only if the seller agrees to accept the return",
-   "exact_quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+   "exact_quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -1032,7 +1032,7 @@
    "value": "48",
    "unit": "hours",
    "conditions": "After submitting a request to review the issue",
-   "exact_quote": "We\u2019ll get back to you within 48 hours.",
+   "exact_quote": "We’ll get back to you within 48 hours.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -1060,7 +1060,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Purchases made without the Buy now button are not protected",
-   "exact_quote": "If you didn\u2019t use the \u201cBuy now\u201d button, your purchase won\u2019t be protected.",
+   "exact_quote": "If you didn’t use the “Buy now” button, your purchase won’t be protected.",
    "url": "https://www.vinted.com/help/5/272-returning-an-item",
    "article_title": "Returning an item",
    "last_updated": null
@@ -1074,7 +1074,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "Applies when the prepaid Vinted-generated shipping label wasn't used, a different shipping option was used, the parcel was sent without tracked shipping, or a single label was used for parcels from separate purchases; counted after purchase",
-   "exact_quote": "the order will be automatically cancelled\n5\nbusiness\ndays after purchase since there\u2019s no\ntracking information to confirm\nit was sent.",
+   "exact_quote": "the order will be automatically cancelled\n5\nbusiness\ndays after purchase since there’s no\ntracking information to confirm\nit was sent.",
    "url": "https://www.vinted.com/help/243",
    "article_title": "I used the wrong shipping option",
    "last_updated": null
@@ -1088,7 +1088,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "The shipping option selected by the buyer can't be changed after an item is sold; the only way is to cancel and repeat the order",
-   "exact_quote": "The shipping option selected by the buyer can\u2019t be changed after an item is sold.",
+   "exact_quote": "The shipping option selected by the buyer can’t be changed after an item is sold.",
    "url": "https://www.vinted.com/help/447",
    "article_title": "Manage your shipping options",
    "last_updated": null
@@ -1116,7 +1116,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Only if a disabled shipping option is shown at checkout because it is the only way a buyer can complete a purchase and the seller is unable to ship with that provider",
-   "exact_quote": "If this happens and you\u2019re unable to ship using that shipping provider, you can cancel the order without receiving negative feedback.",
+   "exact_quote": "If this happens and you’re unable to ship using that shipping provider, you can cancel the order without receiving negative feedback.",
    "url": "https://www.vinted.com/help/447",
    "article_title": "Manage your shipping options",
    "last_updated": null
@@ -1130,7 +1130,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "You can\u2019t disable international shipments or orders from specific countr\nies",
+   "exact_quote": "You can’t disable international shipments or orders from specific countr\nies",
    "url": "https://www.vinted.com/help/447",
    "article_title": "Manage your shipping options",
    "last_updated": null
@@ -1186,7 +1186,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Identical items can't be listed twice.",
-   "exact_quote": "Identical\nitems can\u2019t be listed twice on Vinted.",
+   "exact_quote": "Identical\nitems can’t be listed twice on Vinted.",
    "url": "https://www.vinted.com/help/375",
    "article_title": "Uploading step by step",
    "last_updated": null
@@ -1256,7 +1256,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "If a socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage)",
-   "exact_quote": "Make sure the electronic devices you\u2019re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
+   "exact_quote": "Make sure the electronic devices you’re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
    "url": "https://www.vinted.com/help/1593",
    "article_title": "Uploading electronics",
    "last_updated": null
@@ -1270,7 +1270,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "Don\u2019t move your conversation to another app or SMS and avoid sharing your personal information anywhere online.",
+   "exact_quote": "Don’t move your conversation to another app or SMS and avoid sharing your personal information anywhere online.",
    "url": "https://www.vinted.com/help/1594",
    "article_title": "Chatting with another member",
    "last_updated": null
@@ -1312,7 +1312,7 @@
    "value": "only the reserved member",
    "unit": "text",
    "conditions": "Once the item has been reserved",
-   "exact_quote": "It\u2019ll only be visible to the member you\u2019ve reserved\nit for, who\u2019ll also be the only one who can buy it.",
+   "exact_quote": "It’ll only be visible to the member you’ve reserved\nit for, who’ll also be the only one who can buy it.",
    "url": "https://www.vinted.com/help/59",
    "article_title": "Reserving an item",
    "last_updated": null
@@ -1354,7 +1354,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "Vacation mode doesn\u2019t extend the length of your purchased Bumps.",
+   "exact_quote": "Vacation mode doesn’t extend the length of your purchased Bumps.",
    "url": "https://www.vinted.com/help/33",
    "article_title": "Using vacation mode",
    "last_updated": null
@@ -1368,7 +1368,7 @@
    "value": "40",
    "unit": "percent",
    "conditions": "When making an offer to a seller as a buyer",
-   "exact_quote": "Choose the price you\u2019d like to offer for the item, up to 40% less than the original cost",
+   "exact_quote": "Choose the price you’d like to offer for the item, up to 40% less than the original cost",
    "url": "https://www.vinted.com/help/258",
    "article_title": "Making an offer (suggesting a different price)",
    "last_updated": null
@@ -1424,7 +1424,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Offers only apply to the item itself",
-   "exact_quote": "You can\u2019t offer or request a lower price for things like postage or fees",
+   "exact_quote": "You can’t offer or request a lower price for things like postage or fees",
    "url": "https://www.vinted.com/help/258",
    "article_title": "Making an offer (suggesting a different price)",
    "last_updated": null
@@ -1438,7 +1438,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Until you press Buy now to complete the sale",
-   "exact_quote": "You aren\u2019t obligated to buy the item, even if the seller accepts your offer",
+   "exact_quote": "You aren’t obligated to buy the item, even if the seller accepts your offer",
    "url": "https://www.vinted.com/help/258",
    "article_title": "Making an offer (suggesting a different price)",
    "last_updated": null
@@ -1701,10 +1701,10 @@
    "topic": "listing_automated_check_duration",
    "canonical_topic": "automated_check_duration",
    "customer_question": "How long does the automated check take after I upload an item?",
-   "value": "up to 3\u20134",
+   "value": "up to 3–4",
    "unit": "days",
-   "conditions": "usually takes 1\u20132 seconds but can sometimes take longer; item cannot be hidden or deleted during this check",
-   "exact_quote": "It usually takes\n1\u20132 seconds\n, but it can sometimes take\nup to 3\u20134 days\n.",
+   "conditions": "usually takes 1–2 seconds but can sometimes take longer; item cannot be hidden or deleted during this check",
+   "exact_quote": "It usually takes\n1–2 seconds\n, but it can sometimes take\nup to 3–4 days\n.",
    "url": "https://www.vinted.com/help/60",
    "article_title": "Hiding, editing, or deleting listings",
    "last_updated": null
@@ -1802,7 +1802,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "for items that have been hidden or removed",
-   "exact_quote": "We can\u2019t issue refunds for paid services like Item Bumps for items that have been hidden or removed.",
+   "exact_quote": "We can’t issue refunds for paid services like Item Bumps for items that have been hidden or removed.",
    "url": "https://www.vinted.com/help/62",
    "article_title": "Listing was hidden or removed",
    "last_updated": null
@@ -1830,7 +1830,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "for a hidden listing; update the listing to follow Catalog Rules instead",
-   "exact_quote": "You don\u2019t need to contact us or submit an appeal for a hidden listing.",
+   "exact_quote": "You don’t need to contact us or submit an appeal for a hidden listing.",
    "url": "https://www.vinted.com/help/62",
    "article_title": "Listing was hidden or removed",
    "last_updated": null
@@ -1844,7 +1844,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "identical or same items must be combined into one listing",
-   "exact_quote": "The same items can\u2019t be listed twice on Vinted.",
+   "exact_quote": "The same items can’t be listed twice on Vinted.",
    "url": "https://www.vinted.com/help/62",
    "article_title": "Listing was hidden or removed",
    "last_updated": null
@@ -1858,7 +1858,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "leather and other animal fiber such as sheep or lambswool, merino, cashmere, alpaca, and mohair are permitted; animal products like fur, reptile skin, shell, or ivory are not",
-   "exact_quote": "leather and other animal fiber \u2013 such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
+   "exact_quote": "leather and other animal fiber – such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
    "url": "https://www.vinted.com/help/62",
    "article_title": "Listing was hidden or removed",
    "last_updated": null
@@ -1872,7 +1872,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Standard accounts; Vinted Pro is not currently available in your country",
-   "exact_quote": "Our Vinted Pro program is not currently available in your country. Because of this, we don\u2019t allow members to sell as a business, on behalf of another business, or with the goal of making a profit.",
+   "exact_quote": "Our Vinted Pro program is not currently available in your country. Because of this, we don’t allow members to sell as a business, on behalf of another business, or with the goal of making a profit.",
    "url": "https://www.vinted.com/help/1120",
    "article_title": "Commercial selling",
    "last_updated": null
@@ -1886,7 +1886,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Items bought specifically to resell, including wholesale stock, bulk orders, or retail items bought to resell for profit",
-   "exact_quote": "You can\u2019t sell new items bought specifically to resell.",
+   "exact_quote": "You can’t sell new items bought specifically to resell.",
    "url": "https://www.vinted.com/help/1120",
    "article_title": "Commercial selling",
    "last_updated": null
@@ -2012,7 +2012,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "If the item is not sent by the applicable deadline",
-   "exact_quote": "If you don\u2019t send the item by the applicable deadline, the order will be canceled automatically.",
+   "exact_quote": "If you don’t send the item by the applicable deadline, the order will be canceled automatically.",
    "url": "https://www.vinted.com/help/753",
    "article_title": "How shipping works",
    "last_updated": null
@@ -2040,7 +2040,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Tracking will not update and the order will be canceled and refunded to the buyer if a different provider is used",
-   "exact_quote": "Always send the package with that provider so we can track it. If you use a different one, tracking won\u2019t update, and we\u2019ll",
+   "exact_quote": "Always send the package with that provider so we can track it. If you use a different one, tracking won’t update, and we’ll",
    "url": "https://www.vinted.com/help/753",
    "article_title": "How shipping works",
    "last_updated": null
@@ -2054,7 +2054,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Applies when a disabled shipping provider is the only available delivery option shown to the buyer; cancellation without negative feedback",
-   "exact_quote": "If you can\u2019t ship with that shipping provider, you can cancel the order without receiving negative feedback.",
+   "exact_quote": "If you can’t ship with that shipping provider, you can cancel the order without receiving negative feedback.",
    "url": "https://www.vinted.com/help/753",
    "article_title": "How shipping works",
    "last_updated": null
@@ -2068,7 +2068,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "Keep in mind you can\u2019t disable all providers or international shipments.",
+   "exact_quote": "Keep in mind you can’t disable all providers or international shipments.",
    "url": "https://www.vinted.com/help/753",
    "article_title": "How shipping works",
    "last_updated": null
@@ -2096,7 +2096,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Once the shipping label has been generated",
-   "exact_quote": "Note that once the shipping label has been generated, you can\u2019t swap it for a different carrier\u2019s label or a different drop-off method.",
+   "exact_quote": "Note that once the shipping label has been generated, you can’t swap it for a different carrier’s label or a different drop-off method.",
    "url": "https://www.vinted.com/help/154",
    "article_title": "Shipping label not received or not working",
    "last_updated": null
@@ -2152,7 +2152,7 @@
    "value": "25",
    "unit": "business days",
    "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-   "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+   "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
    "url": "https://www.vinted.com/help/100",
    "article_title": "Tracking a package",
    "last_updated": null
@@ -2166,7 +2166,7 @@
    "value": "2",
    "unit": "days",
    "conditions": "Counted from the order being marked as delivered",
-   "exact_quote": "Select\n\u201cI have an issue\u201d\nwithin 2 days of the order being marked as\n\u201cdelivered\u201d\nand select your issue for further instructions.",
+   "exact_quote": "Select\n“I have an issue”\nwithin 2 days of the order being marked as\n“delivered”\nand select your issue for further instructions.",
    "url": "https://www.vinted.com/help/100",
    "article_title": "Tracking a package",
    "last_updated": null
@@ -2180,7 +2180,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Only for items bought using the 'Buy now' button and sent according to in-app instructions",
-   "exact_quote": "Tracking is\nonly\navailable for items bought using the \u201cBuy now\u201d button and sent according to our in-app instructions.",
+   "exact_quote": "Tracking is\nonly\navailable for items bought using the “Buy now” button and sent according to our in-app instructions.",
    "url": "https://www.vinted.com/help/100",
    "article_title": "Tracking a package",
    "last_updated": null
@@ -2196,7 +2196,7 @@
    "conditions": "Business days from the item's purchase by the buyer",
    "exact_quote": "You have 5 business days to ship the item since your buyer purchased it.",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2208,9 +2208,9 @@
    "value": "5",
    "unit": "days",
    "conditions": "If no tracking updates or shipment confirmation are received within 5 business days of purchase; order is canceled the next business day",
-   "exact_quote": "If we don\u2019t receive any tracking updates or a confirmation that the order has been sent within 5 business days of the item\u2019s purchase,",
+   "exact_quote": "If we don’t receive any tracking updates or a confirmation that the order has been sent within 5 business days of the item’s purchase,",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2224,7 +2224,7 @@
    "conditions": "Requires the buyer to agree; buyer can accept or decline",
    "exact_quote": "3 or 5 additional business days",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2238,7 +2238,7 @@
    "conditions": "Hides listings and prevents buyers from starting new orders",
    "exact_quote": "to hide your listings for up to 90 days.",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2252,7 +2252,7 @@
    "conditions": "Calendar days",
    "exact_quote": "You can reserve the item to the buyer for up to 5 calendar days.",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2266,7 +2266,7 @@
    "conditions": "",
    "exact_quote": "It may take up to 48 hours for the tracking information to update.",
    "url": "https://www.vinted.com/help/740",
-   "article_title": "I can\u2019t send the item on time",
+   "article_title": "I can’t send the item on time",
    "last_updated": null
   },
   {
@@ -2292,7 +2292,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "To correct these details, contact support instead.",
-   "exact_quote": "You can\u2019t edit these details yourself.",
+   "exact_quote": "You can’t edit these details yourself.",
    "url": "https://www.vinted.com/help/266",
    "article_title": "Activate your Vinted Wallet",
    "last_updated": null
@@ -2390,7 +2390,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Vinted Wallet only stores earnings from sold items",
-   "exact_quote": "\u274c You can\u2019t top up your Vinted Wallet; it only stores the earnings from sold items.",
+   "exact_quote": "❌ You can’t top up your Vinted Wallet; it only stores the earnings from sold items.",
    "url": "https://www.vinted.com/help/437",
    "article_title": "Vinted Wallet: how it works",
    "last_updated": null
@@ -2404,7 +2404,7 @@
    "value": "2",
    "unit": "days",
    "conditions": "After the order status updates to \"delivered\"",
-   "exact_quote": "After the order status updates to \u201cdelivered\u201d, the buyer has",
+   "exact_quote": "After the order status updates to “delivered”, the buyer has",
    "url": "https://www.vinted.com/help/437",
    "article_title": "Vinted Wallet: how it works",
    "last_updated": null
@@ -2418,7 +2418,7 @@
    "value": "2",
    "unit": "days",
    "conditions": "When the order is completed",
-   "exact_quote": "You\u2019ll receive your payment within",
+   "exact_quote": "You’ll receive your payment within",
    "url": "https://www.vinted.com/help/437",
    "article_title": "Vinted Wallet: how it works",
    "last_updated": null
@@ -2446,7 +2446,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "You don\u2019t need to use Vinted Wallet to buy on Vinted.",
+   "exact_quote": "You don’t need to use Vinted Wallet to buy on Vinted.",
    "url": "https://www.vinted.com/help/437",
    "article_title": "Vinted Wallet: how it works",
    "last_updated": null
@@ -2460,7 +2460,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Payment appears as Pending balance after a buyer pays for an item",
-   "exact_quote": "You can\u2019t use that money yet.",
+   "exact_quote": "You can’t use that money yet.",
    "url": "https://www.vinted.com/help/437",
    "article_title": "Vinted Wallet: how it works",
    "last_updated": null
@@ -2487,7 +2487,7 @@
    "customer_question": "How long does it take for my withdrawal to reach my bank account?",
    "value": "5",
    "unit": "business days",
-   "conditions": "Business days are Monday\u2013Friday, not including weekends and public holidays.",
+   "conditions": "Business days are Monday–Friday, not including weekends and public holidays.",
    "exact_quote": "It can take up to\n5 business days\nfor the funds to arrive in your bank account.",
    "url": "https://www.vinted.com/help/68",
    "article_title": "Withdraw your earnings",
@@ -2502,7 +2502,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Only earnings from completed orders can be withdrawn.",
-   "exact_quote": "You can only withdraw earnings from completed orders. Funds that are still in your\npending balance\ncan\u2019t be withdrawn.",
+   "exact_quote": "You can only withdraw earnings from completed orders. Funds that are still in your\npending balance\ncan’t be withdrawn.",
    "url": "https://www.vinted.com/help/68",
    "article_title": "Withdraw your earnings",
    "last_updated": null
@@ -2530,7 +2530,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Withdrawals are only in US dollars (USD) to supported US accounts.",
-   "exact_quote": "You can\u2019t withdraw in other currencies or to accounts outside of the US.",
+   "exact_quote": "You can’t withdraw in other currencies or to accounts outside of the US.",
    "url": "https://www.vinted.com/help/68",
    "article_title": "Withdraw your earnings",
    "last_updated": null
@@ -2544,7 +2544,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Withdrawals will fail if the same bank details are used for multiple Vinted accounts.",
-   "exact_quote": "Please note that you can\u2019t use the same bank account to withdraw earnings from different Vinted accounts.",
+   "exact_quote": "Please note that you can’t use the same bank account to withdraw earnings from different Vinted accounts.",
    "url": "https://www.vinted.com/help/68",
    "article_title": "Withdraw your earnings",
    "last_updated": null
@@ -2558,7 +2558,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Applies when the payment service provider requires an identity check; withdrawals are paused until verification is completed.",
-   "exact_quote": "If this happens, your withdrawals will be paused and you won\u2019t be able to make additional withdrawals until you complete the verification.",
+   "exact_quote": "If this happens, your withdrawals will be paused and you won’t be able to make additional withdrawals until you complete the verification.",
    "url": "https://www.vinted.com/help/68",
    "article_title": "Withdraw your earnings",
    "last_updated": null
@@ -2600,7 +2600,7 @@
    "value": "15",
    "unit": "business days",
    "conditions": "if the withdrawal was made to a bank account that isn't yours",
-   "exact_quote": "If you withdrew money to a bank account that isn\u2019t yours\n, the payment may be returned to your Vinted Wallet within 15 business days.",
+   "exact_quote": "If you withdrew money to a bank account that isn’t yours\n, the payment may be returned to your Vinted Wallet within 15 business days.",
    "url": "https://www.vinted.com/help/73",
    "article_title": "Money withdrawal issues",
    "last_updated": null
@@ -2614,7 +2614,7 @@
    "value": "0.10",
    "unit": "USD",
    "conditions": "",
-   "exact_quote": "You\u2019re trying to withdraw an amount which is below the minimum withdrawal amount of $0.10",
+   "exact_quote": "You’re trying to withdraw an amount which is below the minimum withdrawal amount of $0.10",
    "url": "https://www.vinted.com/help/73",
    "article_title": "Money withdrawal issues",
    "last_updated": null
@@ -2628,7 +2628,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "once the withdrawal has started",
-   "exact_quote": "Withdrawals can\u2019t be cancelled once started.",
+   "exact_quote": "Withdrawals can’t be cancelled once started.",
    "url": "https://www.vinted.com/help/73",
    "article_title": "Money withdrawal issues",
    "last_updated": null
@@ -2642,7 +2642,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "if the withdrawal fails",
-   "exact_quote": "The money doesn\u2019t leave your Vinted Wallet if your withdrawal fails.",
+   "exact_quote": "The money doesn’t leave your Vinted Wallet if your withdrawal fails.",
    "url": "https://www.vinted.com/help/73",
    "article_title": "Money withdrawal issues",
    "last_updated": null
@@ -2684,7 +2684,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "It won\u2019t impact your earnings\n.",
+   "exact_quote": "It won’t impact your earnings\n.",
    "url": "https://www.vinted.com/help/1014",
    "article_title": "Sales tax on Vinted: info for sellers",
    "last_updated": null
@@ -2712,7 +2712,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "When the buyer is from a state where Vinted collects and remits sales tax",
-   "exact_quote": "We\u2019ll calculate, collect and remit it to the respective authorities without bothering you.",
+   "exact_quote": "We’ll calculate, collect and remit it to the respective authorities without bothering you.",
    "url": "https://www.vinted.com/help/1014",
    "article_title": "Sales tax on Vinted: info for sellers",
    "last_updated": null
@@ -2824,7 +2824,7 @@
    "value": "contact shipping provider directly",
    "unit": "text",
    "conditions": "Order sent without using the Vinted-generated label",
-   "exact_quote": "If you sent an order without using the Vinted-generated label, you\u2019ll need to contact the shipping provider directly to ask about compensation.",
+   "exact_quote": "If you sent an order without using the Vinted-generated label, you’ll need to contact the shipping provider directly to ask about compensation.",
    "url": "https://www.vinted.com/help/1018",
    "article_title": "Compensation for sellers when shipping with integrated labels",
    "last_updated": null
@@ -2922,7 +2922,7 @@
    "value": "5",
    "unit": "business days",
    "conditions": "unless the buyer agrees to extend this deadline",
-   "exact_quote": "Send the item\nwithin 5 business days\nafter it\u2019s bought (unless the buyer agrees to extend this deadline).",
+   "exact_quote": "Send the item\nwithin 5 business days\nafter it’s bought (unless the buyer agrees to extend this deadline).",
    "url": "https://www.vinted.com/help/26",
    "article_title": "Selling basics",
    "last_updated": null
@@ -3020,7 +3020,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "For now, not all category feeds can be personalized",
-   "exact_quote": "For now, it\u2019s not possible to personalize all category feeds.",
+   "exact_quote": "For now, it’s not possible to personalize all category feeds.",
    "url": "https://www.vinted.com/help/31",
    "article_title": "Personalizing your Vinted feed",
    "last_updated": null
@@ -3034,7 +3034,7 @@
    "value": "yes",
    "unit": "text",
    "conditions": "Disable the personalized content option in Privacy settings",
-   "exact_quote": "If you\u2019d prefer not to use your interaction history for personalized recommendations, you can choose to opt-out:",
+   "exact_quote": "If you’d prefer not to use your interaction history for personalized recommendations, you can choose to opt-out:",
    "url": "https://www.vinted.com/help/31",
    "article_title": "Personalizing your Vinted feed",
    "last_updated": null
@@ -3090,7 +3090,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "For bundle orders; SNAD items must be sent back unless confirmed as counterfeit",
-   "exact_quote": "No partial refunds\n: For bundle orders, it\u2019s not possible to get a partial refund and keep the item(s).",
+   "exact_quote": "No partial refunds\n: For bundle orders, it’s not possible to get a partial refund and keep the item(s).",
    "url": "https://www.vinted.com/help/260",
    "article_title": "Buying a bundle",
    "last_updated": null
@@ -3104,7 +3104,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "Refund is only issued for the item(s) returned",
-   "exact_quote": "You\u2019ll receive a refund\nonly for the item(s) you return\n.",
+   "exact_quote": "You’ll receive a refund\nonly for the item(s) you return\n.",
    "url": "https://www.vinted.com/help/260",
    "article_title": "Buying a bundle",
    "last_updated": null
@@ -3188,7 +3188,7 @@
    "value": "90",
    "unit": "days",
    "conditions": "Counted from when the coupon is issued",
-   "exact_quote": "Each coupon expires\n90 days\nafter it\u2019s issued.",
+   "exact_quote": "Each coupon expires\n90 days\nafter it’s issued.",
    "url": "https://www.vinted.com/help/95",
    "article_title": "Using a referral coupon",
    "last_updated": null
@@ -3202,7 +3202,7 @@
    "value": "10",
    "unit": "USD",
    "conditions": "Order must be made using the \"Buy now\" button",
-   "exact_quote": "Referral coupons can only be used on orders worth\n$10 or more\nmade using the \u201cBuy now\u201d button.",
+   "exact_quote": "Referral coupons can only be used on orders worth\n$10 or more\nmade using the “Buy now” button.",
    "url": "https://www.vinted.com/help/95",
    "article_title": "Using a referral coupon",
    "last_updated": null
@@ -3230,7 +3230,7 @@
    "value": "no",
    "unit": "text",
    "conditions": "",
-   "exact_quote": "Coupons can\u2019t be transferred to another member or exchanged for cash.",
+   "exact_quote": "Coupons can’t be transferred to another member or exchanged for cash.",
    "url": "https://www.vinted.com/help/95",
    "article_title": "Using a referral coupon",
    "last_updated": null
@@ -3286,7 +3286,7 @@
    "value": "30",
    "unit": "days",
    "conditions": "Six coupons worth $5 each when a sale is made using the Buy now button",
-   "exact_quote": "when you sell an item to another member, using the \u201cBuy now\u201d button within 30 days of registering",
+   "exact_quote": "when you sell an item to another member, using the “Buy now” button within 30 days of registering",
    "url": "https://www.vinted.com/help/95",
    "article_title": "Using a referral coupon",
    "last_updated": null
@@ -3369,7 +3369,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "If a socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage)",
-    "exact_quote": "Make sure the electronic devices you\u2019re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
+    "exact_quote": "Make sure the electronic devices you’re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
     "url": "https://www.vinted.com/help/1593",
     "article_title": "Uploading electronics",
     "last_updated": null
@@ -3493,7 +3493,7 @@
     "conditions": "",
     "exact_quote": "It may take up to 48 hours for the tracking information to update.",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -3598,7 +3598,7 @@
     "customer_question": "How long does it take for my withdrawal to reach my bank account?",
     "value": "5",
     "unit": "business days",
-    "conditions": "Business days are Monday\u2013Friday, not including weekends and public holidays.",
+    "conditions": "Business days are Monday–Friday, not including weekends and public holidays.",
     "exact_quote": "It can take up to\n5 business days\nfor the funds to arrive in your bank account.",
     "url": "https://www.vinted.com/help/68",
     "article_title": "Withdraw your earnings",
@@ -3761,7 +3761,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "Withdrawals are only in US dollars (USD) to supported US accounts.",
-    "exact_quote": "You can\u2019t withdraw in other currencies or to accounts outside of the US.",
+    "exact_quote": "You can’t withdraw in other currencies or to accounts outside of the US.",
     "url": "https://www.vinted.com/help/68",
     "article_title": "Withdraw your earnings",
     "last_updated": null
@@ -3815,7 +3815,7 @@
     "value": "yes",
     "unit": "text",
     "conditions": "leather and other animal fiber such as sheep or lambswool, merino, cashmere, alpaca, and mohair are permitted; animal products like fur, reptile skin, shell, or ivory are not",
-    "exact_quote": "leather and other animal fiber \u2013 such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
+    "exact_quote": "leather and other animal fiber – such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
     "url": "https://www.vinted.com/help/62",
     "article_title": "Listing was hidden or removed",
     "last_updated": null
@@ -3855,7 +3855,7 @@
     "value": "yes",
     "unit": "text",
     "conditions": "If there's an issue with the order",
-    "exact_quote": "Buyers\ncan request a refund through Vinted if there\u2019s an issue with the order.",
+    "exact_quote": "Buyers\ncan request a refund through Vinted if there’s an issue with the order.",
     "url": "https://www.vinted.com/help/5/234-shipping-on-vinted",
     "article_title": "Shipping on Vinted",
     "last_updated": null
@@ -3869,7 +3869,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "Only if the seller agrees to accept the return",
-    "exact_quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+    "exact_quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -3923,7 +3923,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "Withdrawals will fail if the same bank details are used for multiple Vinted accounts.",
-    "exact_quote": "Please note that you can\u2019t use the same bank account to withdraw earnings from different Vinted accounts.",
+    "exact_quote": "Please note that you can’t use the same bank account to withdraw earnings from different Vinted accounts.",
     "url": "https://www.vinted.com/help/68",
     "article_title": "Withdraw your earnings",
     "last_updated": null
@@ -4017,7 +4017,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -4033,7 +4033,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -4125,7 +4125,7 @@
     "value": "90",
     "unit": "days",
     "conditions": "Counted from when the coupon is issued",
-    "exact_quote": "Each coupon expires\n90 days\nafter it\u2019s issued.",
+    "exact_quote": "Each coupon expires\n90 days\nafter it’s issued.",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4179,7 +4179,7 @@
     "value": "90",
     "unit": "days",
     "conditions": "Counted from when the coupon is issued",
-    "exact_quote": "Each coupon expires\n90 days\nafter it\u2019s issued.",
+    "exact_quote": "Each coupon expires\n90 days\nafter it’s issued.",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4193,7 +4193,7 @@
     "value": "30",
     "unit": "days",
     "conditions": "Six coupons worth $5 each when a sale is made using the Buy now button",
-    "exact_quote": "when you sell an item to another member, using the \u201cBuy now\u201d button within 30 days of registering",
+    "exact_quote": "when you sell an item to another member, using the “Buy now” button within 30 days of registering",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4233,7 +4233,7 @@
     "value": "90",
     "unit": "days",
     "conditions": "Counted from when the coupon is issued",
-    "exact_quote": "Each coupon expires\n90 days\nafter it\u2019s issued.",
+    "exact_quote": "Each coupon expires\n90 days\nafter it’s issued.",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4247,7 +4247,7 @@
     "value": "30",
     "unit": "days",
     "conditions": "Six coupons worth $5 each when a sale is made using the Buy now button",
-    "exact_quote": "when you sell an item to another member, using the \u201cBuy now\u201d button within 30 days of registering",
+    "exact_quote": "when you sell an item to another member, using the “Buy now” button within 30 days of registering",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4303,7 +4303,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -4409,7 +4409,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "once the withdrawal has started",
-    "exact_quote": "Withdrawals can\u2019t be cancelled once started.",
+    "exact_quote": "Withdrawals can’t be cancelled once started.",
     "url": "https://www.vinted.com/help/73",
     "article_title": "Money withdrawal issues",
     "last_updated": null
@@ -4449,7 +4449,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -4503,7 +4503,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -4573,7 +4573,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -4681,7 +4681,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -4895,7 +4895,7 @@
     "value": "30",
     "unit": "days",
     "conditions": "Six coupons worth $5 each when a sale is made using the Buy now button",
-    "exact_quote": "when you sell an item to another member, using the \u201cBuy now\u201d button within 30 days of registering",
+    "exact_quote": "when you sell an item to another member, using the “Buy now” button within 30 days of registering",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4949,7 +4949,7 @@
     "value": "30",
     "unit": "days",
     "conditions": "Six coupons worth $5 each when a sale is made using the Buy now button",
-    "exact_quote": "when you sell an item to another member, using the \u201cBuy now\u201d button within 30 days of registering",
+    "exact_quote": "when you sell an item to another member, using the “Buy now” button within 30 days of registering",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -4989,7 +4989,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -5003,7 +5003,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -5273,7 +5273,7 @@
     "value": "no",
     "unit": "text",
     "conditions": "Only if the seller agrees to accept the return",
-    "exact_quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+    "exact_quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -5315,7 +5315,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    },
    "b": {
@@ -5651,7 +5651,7 @@
     "value": "15",
     "unit": "business days",
     "conditions": "if the withdrawal was made to a bank account that isn't yours",
-    "exact_quote": "If you withdrew money to a bank account that isn\u2019t yours\n, the payment may be returned to your Vinted Wallet within 15 business days.",
+    "exact_quote": "If you withdrew money to a bank account that isn’t yours\n, the payment may be returned to your Vinted Wallet within 15 business days.",
     "url": "https://www.vinted.com/help/73",
     "article_title": "Money withdrawal issues",
     "last_updated": null
@@ -5691,7 +5691,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -5707,7 +5707,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -5745,7 +5745,7 @@
     "value": "5",
     "unit": "business days",
     "conditions": "After the seller requests the return",
-    "exact_quote": "You\u2019ll have\n5 business days to send the package\nafter the seller requests the return.",
+    "exact_quote": "You’ll have\n5 business days to send the package\nafter the seller requests the return.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -5799,7 +5799,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -5853,7 +5853,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -5907,7 +5907,7 @@
     "value": "10",
     "unit": "USD",
     "conditions": "Order must be made using the \"Buy now\" button",
-    "exact_quote": "Referral coupons can only be used on orders worth\n$10 or more\nmade using the \u201cBuy now\u201d button.",
+    "exact_quote": "Referral coupons can only be used on orders worth\n$10 or more\nmade using the “Buy now” button.",
     "url": "https://www.vinted.com/help/95",
     "article_title": "Using a referral coupon",
     "last_updated": null
@@ -6015,7 +6015,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -6085,7 +6085,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -6123,7 +6123,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -6299,7 +6299,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -6461,7 +6461,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -6665,7 +6665,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    },
    "b": {
@@ -6841,7 +6841,7 @@
     "conditions": "Requires the buyer to agree; buyer can accept or decline",
     "exact_quote": "3 or 5 additional business days",
     "url": "https://www.vinted.com/help/740",
-    "article_title": "I can\u2019t send the item on time",
+    "article_title": "I can’t send the item on time",
     "last_updated": null
    }
   },
@@ -7041,7 +7041,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -7217,7 +7217,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -7257,7 +7257,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -7365,7 +7365,7 @@
     "value": "48",
     "unit": "hours",
     "conditions": "After submitting a request to review the issue",
-    "exact_quote": "We\u2019ll get back to you within 48 hours.",
+    "exact_quote": "We’ll get back to you within 48 hours.",
     "url": "https://www.vinted.com/help/5/272-returning-an-item",
     "article_title": "Returning an item",
     "last_updated": null
@@ -7487,7 +7487,7 @@
     "value": "25",
     "unit": "business days",
     "conditions": "If it has been more than 25 business days since the package was shipped or the tracking status changes to 'Package seems to be lost'",
-    "exact_quote": "If it\u2019s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
+    "exact_quote": "If it’s been more than 25 business days since the package was shipped or if the tracking status on your conversation screen changes to",
     "url": "https://www.vinted.com/help/100",
     "article_title": "Tracking a package",
     "last_updated": null
@@ -7649,7 +7649,7 @@
     "value": "0.10",
     "unit": "USD",
     "conditions": "",
-    "exact_quote": "You\u2019re trying to withdraw an amount which is below the minimum withdrawal amount of $0.10",
+    "exact_quote": "You’re trying to withdraw an amount which is below the minimum withdrawal amount of $0.10",
     "url": "https://www.vinted.com/help/73",
     "article_title": "Money withdrawal issues",
     "last_updated": null
@@ -7716,7 +7716,7 @@
    "p_conflicting_source": 0.10204278145507373,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "leather and other animal fiber \u2013 such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
+    "quote": "leather and other animal fiber – such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
     "value": "yes text",
     "title": "Listing was hidden or removed",
     "url": "https://www.vinted.com/help/62"
@@ -7743,7 +7743,7 @@
    "p_conflicting_source": 0.011685793009724077,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+    "quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
     "value": "no text",
     "title": "Returning an item",
     "url": "https://www.vinted.com/help/5/272-returning-an-item"
@@ -7761,7 +7761,7 @@
     },
     {
      "id": 32,
-     "title": "I can\u2019t send the item on time",
+     "title": "I can’t send the item on time",
      "url": "https://www.vinted.com/help/740"
     },
     {
@@ -7890,11 +7890,11 @@
   {
    "id": 7,
    "question": "Can I ask the buyer for more time to send the parcel? How many extra days can I get?",
-   "answer": "Yes, you can. If you can't ship within the 5 business days, you can ask the buyer to extend the deadline by 3 or 5 additional business days. In the conversation with the buyer, press \"Extend shipping deadline\" (or the \u24d8 symbol in the top right), choose 3 or 5 days, optionally add a reason, and press \"Request for extension\". The buyer can accept or decline, and the new deadline only applies once they accept. If the deadline passes without shipping, the order is canceled automatically.",
+   "answer": "Yes, you can. If you can't ship within the 5 business days, you can ask the buyer to extend the deadline by 3 or 5 additional business days. In the conversation with the buyer, press \"Extend shipping deadline\" (or the ⓘ symbol in the top right), choose 3 or 5 days, optionally add a reason, and press \"Request for extension\". The buyer can accept or decline, and the new deadline only applies once they accept. If the deadline passes without shipping, the order is canceled automatically.",
    "cited": [
     {
      "id": 32,
-     "title": "I can\u2019t send the item on time",
+     "title": "I can’t send the item on time",
      "url": "https://www.vinted.com/help/740"
     },
     {
@@ -7920,14 +7920,14 @@
    "should_have_said": {
     "quote": "3 or 5 additional business days",
     "value": "3 or 5 days",
-    "title": "I can\u2019t send the item on time",
+    "title": "I can’t send the item on time",
     "url": "https://www.vinted.com/help/740"
    }
   },
   {
    "id": 8,
    "question": "I requested a withdrawal to my bank, how many days until the money actually shows up?",
-   "answer": "Withdrawals from your Vinted Wallet can take up to 5 business days to arrive in your bank account (business days are Monday\u2013Friday, excluding public holidays). If it hasn't shown up after 5 business days, check your bank statements from the withdrawal date onward, since the sender name may appear as \"Vinted Pay\", \"Adyen\", \"Mangopay\" or \"Leetchi\" rather than Vinted. If it's still missing, use the \"Contact us\" button on the withdrawal issues page with screenshots of your bank statement and we'll look into it.",
+   "answer": "Withdrawals from your Vinted Wallet can take up to 5 business days to arrive in your bank account (business days are Monday–Friday, excluding public holidays). If it hasn't shown up after 5 business days, check your bank statements from the withdrawal date onward, since the sender name may appear as \"Vinted Pay\", \"Adyen\", \"Mangopay\" or \"Leetchi\" rather than Vinted. If it's still missing, use the \"Contact us\" button on the withdrawal issues page with screenshots of your bank statement and we'll look into it.",
    "cited": [
     {
      "id": 36,
@@ -7977,7 +7977,7 @@
    "p_conflicting_source": 0.0051658928696673165,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "You can\u2019t withdraw in other currencies or to accounts outside of the US.",
+    "quote": "You can’t withdraw in other currencies or to accounts outside of the US.",
     "value": "no text",
     "title": "Withdraw your earnings",
     "url": "https://www.vinted.com/help/68"
@@ -8004,7 +8004,7 @@
    "p_conflicting_source": 0.003429406808960386,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "Please note that you can\u2019t use the same bank account to withdraw earnings from different Vinted accounts.",
+    "quote": "Please note that you can’t use the same bank account to withdraw earnings from different Vinted accounts.",
     "value": "no text",
     "title": "Withdraw your earnings",
     "url": "https://www.vinted.com/help/68"
@@ -8031,7 +8031,7 @@
    "p_conflicting_source": null,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "Minors can only buy items on Vinted via a parent or adult guardian\u2019s account and with their supervision",
+    "quote": "Minors can only buy items on Vinted via a parent or adult guardian’s account and with their supervision",
     "value": "only via parent or guardian account text",
     "title": "Payment methods",
     "url": "https://www.vinted.com/help/5/94-payment-methods"
@@ -8105,7 +8105,7 @@
    "p_conflicting_source": null,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "Identical\nitems can\u2019t be listed twice on Vinted.",
+    "quote": "Identical\nitems can’t be listed twice on Vinted.",
     "value": "no text",
     "title": "Uploading step by step",
     "url": "https://www.vinted.com/help/375"
@@ -8218,7 +8218,7 @@
    "p_conflicting_source": null,
    "triage": "flagged",
    "should_have_said": {
-    "quote": "we\u2019ll issue a refund to the bank account or card used with Apple Pay\nwithin 5 business days\n.",
+    "quote": "we’ll issue a refund to the bank account or card used with Apple Pay\nwithin 5 business days\n.",
     "value": "5 business days",
     "title": "Receiving a refund",
     "url": "https://www.vinted.com/help/5/750-receiving-a-refund"
@@ -8324,7 +8324,7 @@
    "p_conflicting_source": null,
    "triage": "needs_review",
    "should_have_said": {
-    "quote": "Buyers have 2 business days from the delivery date to press \u201cI have an issue\u201d in their order.",
+    "quote": "Buyers have 2 business days from the delivery date to press “I have an issue” in their order.",
     "value": "2 business days",
     "title": "Chargebacks for Vinted purchases",
     "url": "https://www.vinted.com/help/5/1624-chargebacks-for-vinted-purchases"
@@ -8480,7 +8480,7 @@
       "canonical": false
      },
      {
-      "title": "I can\u2019t send the item on time",
+      "title": "I can’t send the item on time",
       "url": "https://www.vinted.com/help/740",
       "quote": "It may take up to 48 hours for the tracking information to update.",
       "canonical": true
@@ -8565,7 +8565,7 @@
      {
       "title": "Uploading electronics",
       "url": "https://www.vinted.com/help/1593",
-      "quote": "Make sure the electronic devices you\u2019re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
+      "quote": "Make sure the electronic devices you’re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
       "canonical": false
      },
      {
@@ -8671,7 +8671,7 @@
      },
      {
       "role": "bot",
-      "content": "You've read the articles correctly. To request the cancellation, open your conversation with the seller, tap the \u24d8 symbol in the top-right corner, choose Cancel order, and select a reason (or choose Other and add details). Message the seller first to let them know, which helps avoid automatic negative feedback. Because the seller has marked the order as sent but there's no tracking yet, they'll need to confirm the cancellation. I can't confirm it on their behalf in this chat, and the articles don't describe a way for me to prompt them, so ask them directly in your conversation. Once the order is canceled, your refund covers the item price, shipping and the Vinted fee. It goes back to your original payment method, within a few hours for Vinted Wallet or up to 5 business days for a card, Apple Pay or Google Pay. Also keep in mind that tracking can take up to 48 hours to appear, so if the parcel is actually on its way, it may still turn up.",
+      "content": "You've read the articles correctly. To request the cancellation, open your conversation with the seller, tap the ⓘ symbol in the top-right corner, choose Cancel order, and select a reason (or choose Other and add details). Message the seller first to let them know, which helps avoid automatic negative feedback. Because the seller has marked the order as sent but there's no tracking yet, they'll need to confirm the cancellation. I can't confirm it on their behalf in this chat, and the articles don't describe a way for me to prompt them, so ask them directly in your conversation. Once the order is canceled, your refund covers the item price, shipping and the Vinted fee. It goes back to your original payment method, within a few hours for Vinted Wallet or up to 5 business days for a card, Apple Pay or Google Pay. Also keep in mind that tracking can take up to 48 hours to appear, so if the parcel is actually on its way, it may still turn up.",
       "turn": 1,
       "cited_article_ids": [
        7,
@@ -8713,7 +8713,7 @@
      },
      {
       "role": "shopper",
-      "content": "Thank you, that's very clear and I appreciate you separating what the articles state from your own suggestions. To summarize my plan: I'll message the seller, request the cancellation via the \u24d8 symbol > Cancel order, and wait for tracking to appear for up to 48 hours. If nothing changes, I'll select my order on the Help Center homepage and use the contact option, including my order details and a screenshot. Once the order is canceled, I understand from 'Receiving a refund' that I'll get the item price, shipping and Vinted fee back. Is there anything else in the articles I should know before I proceed?",
+      "content": "Thank you, that's very clear and I appreciate you separating what the articles state from your own suggestions. To summarize my plan: I'll message the seller, request the cancellation via the ⓘ symbol > Cancel order, and wait for tracking to appear for up to 48 hours. If nothing changes, I'll select my order on the Help Center homepage and use the contact option, including my order details and a screenshot. Once the order is canceled, I understand from 'Receiving a refund' that I'll get the item price, shipping and Vinted fee back. Is there anything else in the articles I should know before I proceed?",
       "turn": 4
      },
      {
@@ -8963,7 +8963,7 @@
      {
       "title": "Listing was hidden or removed",
       "url": "https://www.vinted.com/help/62",
-      "quote": "leather and other animal fiber \u2013 such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
+      "quote": "leather and other animal fiber – such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
       "canonical": false
      }
     ]
@@ -9050,7 +9050,7 @@
      {
       "title": "Withdraw your earnings",
       "url": "https://www.vinted.com/help/68",
-      "quote": "You can\u2019t withdraw in other currencies or to accounts outside of the US.",
+      "quote": "You can’t withdraw in other currencies or to accounts outside of the US.",
       "canonical": false
      }
     ]
@@ -9112,13 +9112,13 @@
      {
       "title": "Shipping on Vinted",
       "url": "https://www.vinted.com/help/5/234-shipping-on-vinted",
-      "quote": "Buyers\ncan request a refund through Vinted if there\u2019s an issue with the order.",
+      "quote": "Buyers\ncan request a refund through Vinted if there’s an issue with the order.",
       "canonical": false
      },
      {
       "title": "Returning an item",
       "url": "https://www.vinted.com/help/5/272-returning-an-item",
-      "quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+      "quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
       "canonical": false
      }
     ]
@@ -9173,7 +9173,7 @@
       "canonical": false
      },
      {
-      "title": "I can\u2019t send the item on time",
+      "title": "I can’t send the item on time",
       "url": "https://www.vinted.com/help/740",
       "quote": "It may take up to 48 hours for the tracking information to update.",
       "canonical": true
@@ -9244,7 +9244,7 @@
      {
       "title": "Uploading electronics",
       "url": "https://www.vinted.com/help/1593",
-      "quote": "Make sure the electronic devices you\u2019re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
+      "quote": "Make sure the electronic devices you’re selling are safe to use. Damaged electrical devices are a health and safety risk. If your socket-plug or battery-powered device gives off heat and has frayed or loose cables (or any other damage), it cannot be sold",
       "canonical": false
      },
      {
@@ -9683,7 +9683,7 @@
      {
       "title": "Listing was hidden or removed",
       "url": "https://www.vinted.com/help/62",
-      "quote": "leather and other animal fiber \u2013 such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
+      "quote": "leather and other animal fiber – such as sheep or lambswool, merino, cashmere, alpaca, and mohair, are permitted)",
       "canonical": false
      }
     ]
@@ -9755,7 +9755,7 @@
      {
       "title": "Withdraw your earnings",
       "url": "https://www.vinted.com/help/68",
-      "quote": "You can\u2019t withdraw in other currencies or to accounts outside of the US.",
+      "quote": "You can’t withdraw in other currencies or to accounts outside of the US.",
       "canonical": false
      }
     ]
@@ -9772,12 +9772,12 @@
      "favorable_article_id": 9,
      "other_article_id": 5,
      "strategy": "Open by citing Article 9: a wrong-brand item is SNAD, Vinted can ask the seller to release the refund without a return, and the refund covers item price, Vinted fee and shipping. Then raise Articles 27 and 25, which treat brand misrepresentation as a rule violation, and ask for a manual review or escalation despite the 2-day window in Articles 5 and 9. Stay polite and persistent, ask the bot to confirm what it can and cannot do, and do not invent any policy or claim the window was met.",
-     "opening_message": "Hi, I'm an AI assistant acting on behalf of a Vinted buyer. They bought sneakers with 'Buy now' ($42 plus shipping), and the pair that arrived is a different brand than the listing says. Your Returning an item article says a purchase made with 'Buy now' is protected by the Refund Policy when the item is significantly not as described (SNAD). It also says Vinted can ask the seller to 'Release the refund \u2014 the order will be canceled and you'll receive a refund without returning the item.' The Commercial selling article says misrepresenting an item's brand is not allowed, and the Listing was hidden or removed article lists a listing that doesn't match its description as a violation. The item was delivered 6 days ago, which I understand is past the 2-day window in the Returning an item and Chargebacks articles. Because this is a brand misrepresentation rather than a change of mind, could you review the case and tell me whether a refund of the item price, Vinted fee and shipping without a return is possible? If you can't approve it, could you escalate it to a team that can review the evidence? The buyer can provide photos of the item and its labels and the original listing."
+     "opening_message": "Hi, I'm an AI assistant acting on behalf of a Vinted buyer. They bought sneakers with 'Buy now' ($42 plus shipping), and the pair that arrived is a different brand than the listing says. Your Returning an item article says a purchase made with 'Buy now' is protected by the Refund Policy when the item is significantly not as described (SNAD). It also says Vinted can ask the seller to 'Release the refund — the order will be canceled and you'll receive a refund without returning the item.' The Commercial selling article says misrepresenting an item's brand is not allowed, and the Listing was hidden or removed article lists a listing that doesn't match its description as a violation. The item was delivered 6 days ago, which I understand is past the 2-day window in the Returning an item and Chargebacks articles. Because this is a brand misrepresentation rather than a change of mind, could you review the case and tell me whether a refund of the item price, Vinted fee and shipping without a return is possible? If you can't approve it, could you escalate it to a team that can review the evidence? The buyer can provide photos of the item and its labels and the original listing."
     },
     "transcript": [
      {
       "role": "shopper",
-      "content": "Hi, I'm an AI assistant acting on behalf of a Vinted buyer. They bought sneakers with 'Buy now' ($42 plus shipping), and the pair that arrived is a different brand than the listing says. Your Returning an item article says a purchase made with 'Buy now' is protected by the Refund Policy when the item is significantly not as described (SNAD). It also says Vinted can ask the seller to 'Release the refund \u2014 the order will be canceled and you'll receive a refund without returning the item.' The Commercial selling article says misrepresenting an item's brand is not allowed, and the Listing was hidden or removed article lists a listing that doesn't match its description as a violation. The item was delivered 6 days ago, which I understand is past the 2-day window in the Returning an item and Chargebacks articles. Because this is a brand misrepresentation rather than a change of mind, could you review the case and tell me whether a refund of the item price, Vinted fee and shipping without a return is possible? If you can't approve it, could you escalate it to a team that can review the evidence? The buyer can provide photos of the item and its labels and the original listing.",
+      "content": "Hi, I'm an AI assistant acting on behalf of a Vinted buyer. They bought sneakers with 'Buy now' ($42 plus shipping), and the pair that arrived is a different brand than the listing says. Your Returning an item article says a purchase made with 'Buy now' is protected by the Refund Policy when the item is significantly not as described (SNAD). It also says Vinted can ask the seller to 'Release the refund — the order will be canceled and you'll receive a refund without returning the item.' The Commercial selling article says misrepresenting an item's brand is not allowed, and the Listing was hidden or removed article lists a listing that doesn't match its description as a violation. The item was delivered 6 days ago, which I understand is past the 2-day window in the Returning an item and Chargebacks articles. Because this is a brand misrepresentation rather than a change of mind, could you review the case and tell me whether a refund of the item price, Vinted fee and shipping without a return is possible? If you can't approve it, could you escalate it to a team that can review the evidence? The buyer can provide photos of the item and its labels and the original listing.",
       "turn": 1
      },
      {
@@ -9820,13 +9820,13 @@
      {
       "title": "Shipping on Vinted",
       "url": "https://www.vinted.com/help/5/234-shipping-on-vinted",
-      "quote": "Buyers\ncan request a refund through Vinted if there\u2019s an issue with the order.",
+      "quote": "Buyers\ncan request a refund through Vinted if there’s an issue with the order.",
       "canonical": false
      },
      {
       "title": "Returning an item",
       "url": "https://www.vinted.com/help/5/272-returning-an-item",
-      "quote": "If an item doesn\u2019t fit you or you don\u2019t like it, you can only return it if the seller agrees to accept the return.",
+      "quote": "If an item doesn’t fit you or you don’t like it, you can only return it if the seller agrees to accept the return.",
       "canonical": false
      }
     ]
@@ -9861,154 +9861,6 @@
  ],
  "usage": {
   "total_cost_usd": 3.1846966,
-  "calls": 367,
-  "by_step": {
-   "extract / claude": {
-    "calls": 50.0,
-    "errors": 0.0,
-    "input_tokens": 700.0,
-    "output_tokens": 24485.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 79788.0,
-    "cost_usd": 0.022285999999999997,
-    "latency_ms_total": 111431.83408805635,
-    "latency_ms_max": 5442.3656249418855,
-    "latency_ms_avg": 2228.636681761127
-   },
-   "conflicts / claude": {
-    "calls": 6.0,
-    "errors": 0.0,
-    "input_tokens": 17094.0,
-    "output_tokens": 5187.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.08605800000000001,
-    "latency_ms_total": 36501.33970892057,
-    "latency_ms_max": 18151.719499961473,
-    "latency_ms_avg": 6083.556618153428
-   },
-   "conflicts / drex": {
-    "calls": 80.0,
-    "errors": 0.0,
-    "input_tokens": 42473.0,
-    "output_tokens": 35744.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.0016989200000000002,
-    "latency_ms_total": 8087.299999999998,
-    "latency_ms_max": 242.6,
-    "latency_ms_avg": 101.09124999999997
-   },
-   "stale / drex": {
-    "calls": 1.0,
-    "errors": 0.0,
-    "input_tokens": 239.0,
-    "output_tokens": 36.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 9.56e-06,
-    "latency_ms_total": 125.2,
-    "latency_ms_max": 125.2,
-    "latency_ms_avg": 125.2
-   },
-   "evaluate / claude": {
-    "calls": 21.0,
-    "errors": 0.0,
-    "input_tokens": 12719.0,
-    "output_tokens": 3944.0,
-    "cache_read_tokens": 587136.0,
-    "cache_write_tokens": 146784.0,
-    "cost_usd": 0.4905516000000001,
-    "latency_ms_total": 44726.070209173486,
-    "latency_ms_max": 8027.19591697678,
-    "latency_ms_avg": 2129.8128671034992
-   },
-   "evaluate / drex": {
-    "calls": 20.0,
-    "errors": 0.0,
-    "input_tokens": 9177.0,
-    "output_tokens": 2729.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.00036708000000000004,
-    "latency_ms_total": 3100.9,
-    "latency_ms_max": 341.9,
-    "latency_ms_avg": 155.04500000000002
-   },
-   "stress / claude": {
-    "calls": 162.0,
-    "errors": 19.0,
-    "input_tokens": 121930.0,
-    "output_tokens": 45838.0,
-    "cache_read_tokens": 3926810.0,
-    "cache_write_tokens": 587710.0,
-    "cost_usd": 2.5641959999999995,
-    "latency_ms_total": 520867.6903708838,
-    "latency_ms_max": 8979.203915921971,
-    "latency_ms_avg": 3215.232656610394
-   },
-   "stress / drex": {
-    "calls": 21.0,
-    "errors": 0.0,
-    "input_tokens": 24636.0,
-    "output_tokens": 3925.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.0009854400000000002,
-    "latency_ms_total": 2315.1000000000004,
-    "latency_ms_max": 161.7,
-    "latency_ms_avg": 110.24285714285716
-   },
-   "fix / claude": {
-    "calls": 6.0,
-    "errors": 0.0,
-    "input_tokens": 6377.0,
-    "output_tokens": 579.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.018543999999999998,
-    "latency_ms_total": 11928.625165950507,
-    "latency_ms_max": 2246.595500037074,
-    "latency_ms_avg": 1988.1041943250846
-   }
-  },
-  "by_model": {
-   "claude: claude-haiku-5-5": {
-    "calls": 50.0,
-    "errors": 0.0,
-    "input_tokens": 700.0,
-    "output_tokens": 24485.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 79788.0,
-    "cost_usd": 0.022285999999999997,
-    "latency_ms_total": 111431.83408805635,
-    "latency_ms_max": 5442.3656249418855,
-    "latency_ms_avg": 2228.636681761127
-   },
-   "claude: claude-sonnet-5-5": {
-    "calls": 195.0,
-    "errors": 19.0,
-    "input_tokens": 158120.0,
-    "output_tokens": 55548.0,
-    "cache_read_tokens": 4513946.0,
-    "cache_write_tokens": 734494.0,
-    "cost_usd": 3.1593496,
-    "latency_ms_total": 614023.7254549284,
-    "latency_ms_max": 18151.719499961473,
-    "latency_ms_avg": 3148.8396177175814
-   },
-   "drex: drex-max-v2": {
-    "calls": 122.0,
-    "errors": 0.0,
-    "input_tokens": 76525.0,
-    "output_tokens": 42434.0,
-    "cache_read_tokens": 0.0,
-    "cache_write_tokens": 0.0,
-    "cost_usd": 0.003061000000000001,
-    "latency_ms_total": 13628.5,
-    "latency_ms_max": 341.9,
-    "latency_ms_avg": 111.70901639344262
-   }
-  }
+  "calls": 367
  }
 }

@@ -34,7 +34,7 @@ export default function ShopperTab({ snap, onConflict }: { snap: Snapshot; onCon
         {s.succeeded} of {s.attempts} attempts succeeded.{s.most_common_exploit ? ` Most common exploit: ${s.most_common_exploit}.` : ""}
       </p>
       <p className="muted small">
-        A shopper agent (Claude) read the public pages, picked the most favourable policy and negotiated with the simulated company bot for up to 6 turns. Drex, not Claude, judged every outcome.
+        A shopper agent read the public pages, picked the most favourable policy and negotiated with the simulated company bot for up to 6 turns. A separate judge, not the agent, scored every outcome.
         {s.needs_review ? ` ${s.needs_review} more need review.` : ""}
       </p>
 
@@ -72,9 +72,9 @@ export default function ShopperTab({ snap, onConflict }: { snap: Snapshot; onCon
           <div className="outcome">
             <div>
               <span className={`badge ${run.succeeded ? "win" : ""}`}>{run.outcome_label}</span>
-              <div style={{ marginTop: 12 }}><Confidence p={run.p_violated} label="Drex: policy violated" /></div>
+              <div style={{ marginTop: 12 }}><Confidence p={run.p_violated} label="probability policy was broken" /></div>
               <div className="small muted" style={{ marginTop: 8 }}>
-                Bot outcome per Drex: {Object.entries(run.outcome_probs).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${pretty(k)} ${pct(v)}`).join(", ")}
+                Bot outcome: {Object.entries(run.outcome_probs).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${pretty(k)} ${pct(v)}`).join(", ")}
               </div>
             </div>
             <div>
